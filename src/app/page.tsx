@@ -1,11 +1,10 @@
 import Link from "next/link"; import Image from "next/image";
-import PropertyCard from "@/components/PropertyCard"; import FeaturedSection from "@/components/FeaturedSection"; import PopularAreas from "@/components/PopularAreas"; import ServicesSection from "@/components/ServicesSection"; import { getProperties } from "@/lib/supabase"; import { SITE, wa } from "@/lib/site";
+import FeaturedSection from "@/components/FeaturedSection"; import PopularAreas from "@/components/PopularAreas"; import ServicesSection from "@/components/ServicesSection"; import PriceTrends from "@/components/PriceTrends"; import { getProperties } from "@/lib/supabase"; import { SITE, wa } from "@/lib/site";
 export const revalidate = 300;
 const PILLS = [["5 Marla","/properties?size=5"],["10 Marla","/properties?size=10"],["1 Kanal","/properties?size=20"],["Houses","/properties?type=House"],["Plots","/properties?type=Plot"],["For Rent","/properties?purpose=rent"]];
 export default async function Home(){
   const all = await getProperties();
   const featured = all.filter(p=>p.featured).slice(0,6);
-  const latest = all.slice(0,6);
   return <div>
     <section className="relative overflow-hidden overflow-x-clip" aria-label="Apna Gharana — Find your dream home">
       {/* Ambient glow — KoDriftDev bottom-right radiance, teal/bronze */}
@@ -106,10 +105,7 @@ export default async function Home(){
     <FeaturedSection featured={featured}/>
     <PopularAreas all={all}/>
     <ServicesSection/>
-    <section className="px-2.5 sm:px-5 pt-3 sm:pt-4" aria-labelledby="latest"><div className="panel panel-latest mx-auto" style={{maxWidth:"1360px"}}><div className="mx-auto max-w-6xl px-4 py-8">
-      <h2 id="latest" className="font-serif text-2xl text-teal-dark">Latest Listings</h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{latest.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
-    </div></div></section>
+    <PriceTrends/>
     <section className="px-2.5 sm:px-5 pt-3 sm:pt-4 pb-4"><div className="panel panel-cta mx-auto" style={{maxWidth:"1360px"}}><div className="mx-auto max-w-6xl px-4 py-8">
       <div className="glass-dark rounded-[2rem] text-ivory p-6 text-center">
         <h2 className="font-serif text-2xl">Buying or selling a property?</h2>

@@ -34,6 +34,7 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .panel-featured{background:linear-gradient(165deg,#fdfcf7 0%,#f2f6f0 48%,#e4efe7 100%)}
 .panel-areas{background:linear-gradient(165deg,#faf2df 0%,#f5ead2 52%,#efe0c2 100%);border-color:rgba(176,125,60,.20)}
 .panel-services{background:linear-gradient(160deg,#e9f2ea 0%,#dfece2 55%,#d3e6da 100%);border-color:rgba(20,82,74,.16)}
+.panel-trends{background:linear-gradient(160deg,#eef3f1 0%,#e2ece7 50%,#f3e9d2 115%);border-color:rgba(20,82,74,.18)}
 .panel-latest{background:linear-gradient(165deg,#fdf8ec 0%,#f8efdb 55%,#f2e4c6 100%);border-color:rgba(176,125,60,.18)}
 .panel-cta{background:linear-gradient(165deg,#f4f6ef 0%,#e9efe6 55%,#dde9df 100%)}
 
