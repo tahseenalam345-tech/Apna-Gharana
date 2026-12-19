@@ -1,10 +1,11 @@
 "use client";
-import { useState } from "react"; import { SITE, wa } from "@/lib/site";
+import { useState } from "react"; import Breadcrumb from "@/components/Breadcrumb"; import { SITE, wa } from "@/lib/site";
 export default function Contact(){
   const [name,setName]=useState(""); const [msg,setMsg]=useState("");
-  return <div className="dotgrid"><section className="mx-auto max-w-3xl px-4 pt-6">
+  return <div className="bg-page-contact"><section className="mx-auto max-w-3xl px-4 pt-5">
+    <Breadcrumb items={[{label:"Home",href:"/"},{label:"Contact"}]} />
     <h1 className="font-serif text-3xl text-teal-dark">Contact <span className="gold-text">Us</span></h1>
-    <p className="text-sm text-sage mt-1">{SITE.address} · {SITE.phone} · {SITE.phone2}</p>
+    <p className="text-sm text-sage mt-1">{SITE.address} · <span dir="ltr" className="ltr-num">{SITE.phone}</span> · <span dir="ltr" className="ltr-num">{SITE.phone2}</span></p>
     <form className="bg-cream rounded-3xl clay border border-[#eee2c8] p-5 mt-4 grid grid-cols-1 gap-3"
       onSubmit={e=>{e.preventDefault();window.open(wa(`Assalam-o-Alaikum, main ${name}. ${msg}`),"_blank");}}>
       <label className="text-sm text-teal-dark">Naam<input required value={name} onChange={e=>setName(e.target.value)} className="mt-1 w-full bg-ivory border border-[#e7dcc4] rounded-xl px-3 py-2.5 outline-none"/></label>

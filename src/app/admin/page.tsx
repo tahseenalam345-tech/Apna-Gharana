@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { Property } from "@/lib/data"; import { supabase, cloudinary, getProperties } from "@/lib/supabase"; import { fmtPKR } from "@/lib/site";
+import type { Property } from "@/lib/data"; import { supabase, cloudinary, getProperties } from "@/lib/supabase"; import Breadcrumb from "@/components/Breadcrumb"; import { fmtPKR } from "@/lib/site";
 const blank = { title:"", purpose:"sale", type:"House", city:"Kharian", area:"New Metro City", price:0, area_marla:5, beds:0, baths:0, status:"available", description:"", images:[] as string[] };
 export default function Admin(){
   const [items,setItems]=useState<Property[]>([]); const [form,setForm]=useState(blank);
@@ -27,7 +27,8 @@ export default function Admin(){
     if(supabase&&user){ await supabase.from("properties").update({status}).eq("id",p.id); load(); }
     else setNote("Demo mode: status change ke liye Supabase login chahiye."); }
   const inp="w-full bg-ivory border border-[#e7dcc4] rounded-xl px-3 py-2 text-sm outline-none";
-  return <div className="dotgrid"><section className="mx-auto max-w-4xl px-4 pt-6">
+  return <div className="bg-page-admin"><section className="mx-auto max-w-4xl px-4 pt-5">
+    <Breadcrumb items={[{label:"Home",href:"/"},{label:"Admin"}]} />
     <h1 className="font-serif text-3xl text-teal-dark">Admin</h1>
     <p className="text-xs text-sage mt-1">{supabase?(user?`Logged in: ${user}`:"Supabase connected — login karen"):"Demo mode — Supabase keys Vercel env mein dalne par live hoga"}</p>
     {supabase&&!user&&<form onSubmit={login} className="bg-cream rounded-3xl clay border border-[#eee2c8] p-4 mt-4 grid gap-2 sm:grid-cols-3">

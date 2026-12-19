@@ -1,10 +1,19 @@
 "use client";
-import Link from "next/link"; import Image from "next/image"; import { useState } from "react";
-import { Menu, X } from "lucide-react"; import { SITE } from "@/lib/site";
+import Link from "next/link"; import Image from "next/image";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X, Phone } from "lucide-react"; import { SITE } from "@/lib/site";
 const NAV = [["Home","/"],["Properties","/properties"],["Services","/services"],["About","/about"],["Contact","/contact"]];
 export default function Header(){
   const [open,setOpen]=useState(false);
-  return <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-[#e7dcc4]">
+  const pathname = usePathname();
+  useEffect(()=>{
+    document.body.style.overflow = open ? "hidden" : "";
+    return ()=>{ document.body.style.overflow = ""; };
+  },[open]);
+  return <>
+  <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-[#e7dcc4]">
     <div className="mx-auto max-w-6xl px-4 h-14 flex items-center justify-between gap-3">
       <Link href="/" className="flex items-center gap-2 min-w-0" aria-label="Apna Gharana home">
         <Image src={SITE.logo} alt="Apna Gharana logo" width={40} height={40} className="rounded-full object-cover shrink-0" priority/>
@@ -14,11 +23,45 @@ export default function Header(){
       <nav className="hidden md:flex gap-1" aria-label="Main">
         {NAV.map(([l,h])=><Link key={h} href={h} className="px-3 py-1.5 rounded-full text-sm text-teal-dark hover:bg-teal hover:text-white transition">{l}</Link>)}
       </nav>
-      <button onClick={()=>setOpen(!open)} className="md:hidden p-2 text-teal-dark" aria-label="Menu">{open?<X size={22}/>:<Menu size={22}/>}</button>
+      <button onClick={()=>setOpen(true)} className="md:hidden p-2 text-teal-dark" aria-label="Open menu" aria-expanded={open}><Menu size={22}/></button>
     </div>
-    {open && <nav className="md:hidden px-4 pb-3 flex flex-wrap gap-1.5" aria-label="Mobile">
-      {NAV.map(([l,h])=><Link key={h} href={h} onClick={()=>setOpen(false)} className="px-3 py-1.5 rounded-full text-sm bg-ivory border border-[#e7dcc4] text-teal-dark">{l}</Link>)}
-      <span className="w-full text-xs text-bronze pt-1">{SITE.urdu} · {SITE.phone} · {SITE.phone2}</span>
-    </nav>}
-  </header>;
+  </header>
+  <AnimatePresence>
+    {open && (
+      <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
+        <motion.button aria-label="Close menu" onClick={()=>setOpen(false)}
+          initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:0.2}}
+          className="absolute inset-0 w-full h-full bg-teal-dark/35 backdrop-blur-sm cursor-default"/>
+        <motion.aside
+          initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}}
+          transition={{type:"tween",duration:0.28,ease:[0.32,0.72,0,1]}}
+          className="absolute right-0 top-0 h-full w-1/2 min-w-[190px] bg-cream/75 backdrop-blur-xl border-l border-white/50 shadow-2xl flex flex-col px-4 py-4">
+          <div className="flex items-start justify-between gap-2">
+            <span className="flex flex-col items-start gap-1.5 min-w-0">
+              <Image src={SITE.logo} alt="Apna Gharana logo" width={44} height={44} className="rounded-full object-cover"/>
+              <span className="font-serif text-base leading-tight text-teal-dark">Apna Gharana</span>
+              <span lang="ur" dir="rtl" className="text-sm text-bronze">{SITE.urdu}</span>
+            </span>
+            <button onClick={()=>setOpen(false)} aria-label="Close menu"
+              className="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-ivory/80 border border-[#e7dcc4] text-teal-dark active:scale-95 transition">
+              <X size={17}/>
+            </button>
+          </div>
+          <nav className="mt-5 flex flex-col gap-1" aria-label="Mobile">
+            {NAV.map(([l,h])=>{
+              const active = h==="/" ? pathname==="/" : pathname.startsWith(h);
+              return <Link key={h} href={h} onClick={()=>setOpen(false)} aria-current={active?"page":undefined}
+                className={`px-3.5 py-2.5 rounded-2xl text-sm transition ${active?"bg-teal text-white font-semibold shadow":"text-teal-dark hover:bg-ivory/80"}`}>{l}</Link>;
+            })}
+          </nav>
+          <div className="mt-auto pt-4 border-t border-teal-dark/10 text-xs text-teal-dark space-y-1.5">
+            <p className="text-bronze tracking-wide uppercase text-[10px]">{SITE.tagline}</p>
+            <a href={`tel:+${SITE.whatsapp}`} className="flex items-center gap-1.5 hover:text-bronze"><Phone size={12}/><span dir="ltr" className="ltr-num">{SITE.phone}</span></a>
+            <a href={`tel:+${SITE.whatsapp2}`} className="flex items-center gap-1.5 hover:text-bronze"><Phone size={12}/><span dir="ltr" className="ltr-num">{SITE.phone2}</span></a>
+          </div>
+        </motion.aside>
+      </div>
+    )}
+  </AnimatePresence>
+  </>;
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"; import { notFound } from "next/navigation";
-import Gallery from "@/components/Gallery"; import PropertyCard from "@/components/PropertyCard";
+import Breadcrumb from "@/components/Breadcrumb"; import Gallery from "@/components/Gallery"; import PropertyCard from "@/components/PropertyCard";
 import { getProperties, getProperty } from "@/lib/supabase"; import { SITE, fmtPKR, sizeLabel, wa } from "@/lib/site";
 export const revalidate = 300;
 export async function generateStaticParams(){ return (await getProperties()).map(p=>({slug:p.slug})); }
@@ -20,7 +20,8 @@ export default async function PropertyPage({ params }: { params: Promise<{slug:s
     url:`${SITE.url}/property/${p.slug}`, image:p.images, datePosted:p.created_at,
     offers:{ "@type":"Offer", price:p.price, priceCurrency:"PKR", availability:"https://schema.org/InStock" },
     address:{ "@type":"PostalAddress", streetAddress:p.address, addressLocality:p.city, addressRegion:"Punjab", addressCountry:"PK" } };
-  return <div className="dotgrid"><article className="mx-auto max-w-6xl px-4 pt-5">
+  return <div className="bg-page-property"><article className="mx-auto max-w-6xl px-4 pt-5">
+    <Breadcrumb backHref="/properties" items={[{label:"Home",href:"/"},{label:"Properties",href:"/properties"},{label:p.title}]} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
     <Gallery images={p.images} title={p.title} video={p.video_url}/>
     <div className="grid grid-cols-1 md:grid-cols-[1fr_320px] gap-5 mt-5">
@@ -46,7 +47,7 @@ export default async function PropertyPage({ params }: { params: Promise<{slug:s
         <p className="text-sm text-ivory/85 mt-1">{SITE.name}<br/>{SITE.address}</p>
         <a href={wa(`Assalam-o-Alaikum, mujhe "${p.title}" (${fmtPKR(p.price)}, ${p.area}) ki visit book karni hai.`)} target="_blank" rel="noopener"
            className="block text-center mt-4 bg-[#25d366] text-white py-2.5 rounded-full text-sm font-semibold">WhatsApp par Visit</a>
-        <a href={`tel:+${SITE.whatsapp}`} className="block text-center mt-2 bg-cream text-teal-dark py-2.5 rounded-full text-sm font-semibold">Call {SITE.phone}</a>
+        <a href={`tel:+${SITE.whatsapp}`} className="block text-center mt-2 bg-cream text-teal-dark py-2.5 rounded-full text-sm font-semibold">Call <span dir="ltr" className="ltr-num">{SITE.phone}</span></a>
         {p.purpose==="sale" && <p className="text-xs text-ivory/75 mt-4">Installment estimate: 20% down ({fmtPKR(p.price*0.2)}), baqi bank/home-loan par — exact plan call par confirm karen.</p>}
       </aside>
     </div>

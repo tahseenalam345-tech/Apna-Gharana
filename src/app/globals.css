@@ -14,3 +14,16 @@ html, body { overflow-x: clip; max-width: 100%; }
 body { position: relative; }
 img, video, iframe { max-width: 100%; }
 h1, h2, h3, p { overflow-wrap: break-word; }
+.ltr-num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* Section/page background variants — ivory/sage-teal/bronze theme ke andar */
+.bg-hero { background: linear-gradient(160deg,#fdf9ef 0%,#f6ecd7 55%,#e9efe6 100%); }
+.bg-band-ivory { background-color:#faf6ee; background-image: radial-gradient(#d9cdb2 1px, transparent 1px); background-size:22px 22px; }
+.bg-band-teal { background: linear-gradient(180deg,#e8f0ea 0%,#dce9e0 100%); }
+.bg-band-sand { background: linear-gradient(180deg,#f7efdd 0%,#f1e4c9 100%); }
+.bg-page-properties { background: linear-gradient(180deg,#eef3ec 0%,#faf6ee 340px); }
+.bg-page-services { background: linear-gradient(180deg,#f6ecd7 0%,#faf6ee 340px); }
+.bg-page-about { background: radial-gradient(700px 320px at 50% -60px,#f3e6c8 0%,#faf6ee 70%); }
+.bg-page-contact { background: linear-gradient(180deg,#e4ede6 0%,#faf6ee 340px); }
+.bg-page-admin { background-color:#f7f4ec; background-image: linear-gradient(#eee6d2 1px,transparent 1px),linear-gradient(90deg,#eee6d2 1px,transparent 1px); background-size:26px 26px; }
+.bg-page-property { background: linear-gradient(180deg,#f4ead3 0%,#faf6ee 380px); }
