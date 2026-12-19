@@ -13,12 +13,13 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: SITE.name, locale: "en_PK", url: SITE.url,
     title: "Apna Gharana Real Estate & Builders — Kharian & Sarai Alamgir",
     description: "Verified houses, plots & commercial property in New Metro City, Grand City, Kharian and Sarai Alamgir.",
-    images: [{ url: "/logo.svg", alt: "Apna Gharana Real Estate & Builders logo" }] },
-  twitter: { card: "summary_large_image", title: "Apna Gharana Real Estate & Builders", description: "Houses, plots & commercial property in Kharian and Sarai Alamgir.", images: ["/logo.svg"] },
+    images: [{ url: SITE.logo, alt: "Apna Gharana Real Estate & Builders logo" }] },
+  twitter: { card: "summary_large_image", title: "Apna Gharana Real Estate & Builders", description: "Houses, plots & commercial property in Kharian and Sarai Alamgir.", images: [SITE.logo] },
   robots: { index: true, follow: true },
+  icons: { icon: SITE.logo, apple: SITE.logo },
 };
 const jsonLd = { "@context": "https://schema.org", "@type": "RealEstateAgent", name: SITE.name, alternateName: SITE.urdu,
-  slogan: SITE.tagline, url: SITE.url, telephone: `+${SITE.whatsapp}`, email: SITE.email, logo: `${SITE.url}/logo.svg`,
+  slogan: SITE.tagline, url: SITE.url, telephone: `+${SITE.whatsapp}`, email: SITE.email, logo: SITE.logo,
   address: { "@type": "PostalAddress", streetAddress: "Main Boulevard, New Metro City", addressLocality: "Kharian", addressRegion: "Punjab", addressCountry: "PK" },
   areaServed: ["Kharian","Sarai Alamgir","New Metro City","Grand City"], priceRange: "Rs 30,000 – Rs 4.5 Crore" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {

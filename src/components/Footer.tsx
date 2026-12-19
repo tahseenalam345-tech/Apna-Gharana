@@ -1,14 +1,14 @@
-import Link from "next/link"; import { SITE, wa } from "@/lib/site";
+import Link from "next/link"; import Image from "next/image"; import { SITE, wa } from "@/lib/site";
 export default function Footer(){
   return <>
   <footer className="mt-10 bg-teal-dark text-ivory">
     <div className="mx-auto max-w-6xl px-4 py-8 grid grid-cols-1 gap-6 sm:grid-cols-3 text-sm">
-      <div><p className="font-serif text-xl">Apna Gharana</p><p className="text-sage">{SITE.urdu} · {SITE.tagline}</p><p className="mt-2 text-ivory/80">{SITE.urduLine}</p></div>
+      <div><Image src={SITE.logo} alt="Apna Gharana Real Estate & Builders logo" width={96} height={96} className="rounded-full object-cover mb-3"/><p className="font-serif text-xl">Apna Gharana</p><p className="text-sage">{SITE.urdu} · {SITE.tagline}</p><p className="mt-2 text-ivory/80">{SITE.urduLine}</p></div>
       <nav aria-label="Footer" className="flex flex-col gap-1.5">
         {[["Properties","/properties"],["Services","/services"],["About","/about"],["Contact","/contact"],["Admin","/admin"]].map(([l,h])=><Link key={h} href={h} className="hover:text-bronze">{l}</Link>)}
       </nav>
       <address className="not-italic text-ivory/85 space-y-1.5">
-        <p>{SITE.address}</p><p><a href={`tel:+${SITE.whatsapp}`} className="hover:text-bronze">{SITE.phone}</a></p>
+        <p>{SITE.address}</p><p><a href={`tel:+${SITE.whatsapp}`} className="hover:text-bronze">{SITE.phone}</a></p><p><a href={`tel:+${SITE.whatsapp2}`} className="hover:text-bronze">{SITE.phone2}</a></p>
         <p><a href={`mailto:${SITE.email}`} className="hover:text-bronze break-all">{SITE.email}</a></p>
       </address>
     </div>
