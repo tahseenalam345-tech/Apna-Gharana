@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact — Apna Gharana Real Estate &amp; Builders</title>
+<meta name="description" content="Contact Apna Gharana: 0323-1541588, Main Boulevard New Metro City, Kharian & Sarai Alamgir.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232f6b62'/%3E%3Cpath d='M4 11.5 12 5l8 6.5M7 10v8h10v-8' stroke='%23c9a86a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<div id="site-header"></div>
+<div class="wrap">
+  <div class="page-head"><div class="eyebrow">Contact</div><h1>Talk to Apna Gharana</h1>
+  <p>Visit our office, call, or send your requirement — we reply the same day.</p></div>
+  <div class="two-col" style="margin-top:24px">
+    <div>
+      <div class="panel">
+        <h2>Office</h2>
+        <table class="specs-table">
+          <tr><td>Address</td><td><b>Main Boulevard, New Metro City,<br>Kharian &amp; Sarai Alamgir</b></td></tr>
+          <tr><td>Phone / WhatsApp</td><td><b><a href="tel:+923231541588" style="color:var(--teal)">0323-1541588</a></b></td></tr>
+          <tr><td>Email</td><td><b><a href="mailto:apnagharanaconsultant573@gmail.com" style="color:var(--teal)">apnagharanaconsultant573@gmail.com</a></b></td></tr>
+          <tr><td>Services</td><td><b>Buy · Sell · Invest · Construction</b></td></tr>
+        </table>
+        <p style="margin-top:16px"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/923231541588?text=Assalam%20o%20Alaikum%2C%20mujhe%20property%20ki%20maloomat%20chahiye.">💬 Chat on WhatsApp</a></p>
+      </div>
+      <div class="panel"><h2>Find Us</h2>
+        <iframe class="mapframe" loading="lazy" title="Office map" src="https://www.google.com/maps?q=Main+Boulevard,+New+Metro+City,+Kharian,+Pakistan&output=embed"></iframe>
+      </div>
+    </div>
+    <form class="simple" onsubmit="return sendMsg(event)">
+      <h2 style="color:var(--teal-dark)">Send Your Requirement</h2>
+      <input id="c-name" required placeholder="Your name">
+      <input id="c-phone" required placeholder="Mobile / WhatsApp number">
+      <select id="c-interest"><option>I want to Buy</option><option>I want to Sell</option><option>I want to Rent</option><option>Investment Guidance</option><option>Construction Estimate</option><option>Other</option></select>
+      <textarea id="c-msg" rows="5" placeholder="e.g. 5 Marla house chahiye New Metro City mein, budget 1.8 crore tak…"></textarea>
+      <button class="btn" type="submit">Send via WhatsApp</button>
+      <p style="font-size:13px;color:var(--muted)">Form WhatsApp par khulega — koi data website par save nahi hota.</p>
+    </form>
+  </div>
+</div>
+<div id="site-footer"></div>
+<script src="assets/config.js"></script><script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script>
+chrome("contact.html");
+function sendMsg(e) {
+  e.preventDefault();
+  const text = `Assalam o Alaikum, mera naam ${document.getElementById("c-name").value} (${document.getElementById("c-phone").value}) hai. ${document.getElementById("c-interest").value}. ${document.getElementById("c-msg").value}`;
+  window.open(waLink(text), "_blank");
+  return false;
+}
+</script>
+</body></html>

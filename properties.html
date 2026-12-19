@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Properties — Apna Gharana Real Estate &amp; Builders</title>
+<meta name="description" content="Houses, plots, flats and commercial property for sale and rent in Kharian, Sarai Alamgir, New Metro City and Grand City.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232f6b62'/%3E%3Cpath d='M4 11.5 12 5l8 6.5M7 10v8h10v-8' stroke='%23c9a86a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<div id="site-header"></div>
+<div class="wrap">
+  <div class="page-head"><div class="eyebrow">Listings</div><h1>Properties</h1>
+  <p>Every listing with photos, price, area and verified details. Tap a card for the full showcase, or WhatsApp us directly.</p></div>
+
+  <div class="pills" id="purpose-pills">
+    <button class="pill" data-purpose="">All</button>
+    <button class="pill" data-purpose="sale">Buy</button>
+    <button class="pill" data-purpose="rent">Rent</button>
+    <button class="pill" data-fav="1">♥ Saved</button>
+  </div>
+
+  <div class="filters">
+    <div><label>Search</label><input id="f-q" type="search" placeholder="Area, title, 5 Marla…"></div>
+    <div><label>Type</label><select id="f-type"><option value="">All Types</option><option>House</option><option>Plot</option><option>Flat</option><option>Portion</option><option>Commercial</option><option>Farmhouse</option></select></div>
+    <div><label>City</label><select id="f-city"><option value="">All Cities</option><option>Kharian</option><option>Sarai Alamgir</option></select></div>
+    <div><label>Area</label><select id="f-area"><option value="">All Areas</option></select></div>
+    <div><label>Max Price</label><select id="f-price"><option value="">No Limit</option><option value="50000">Rs 50 Thousand (rent)</option><option value="100000">Rs 1 Lakh (rent)</option><option value="10000000">Rs 1 Crore</option><option value="20000000">Rs 2 Crore</option><option value="30000000">Rs 3 Crore</option><option value="50000000">Rs 5 Crore</option></select></div>
+    <div><label>Bedrooms</label><select id="f-beds"><option value="">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>
+    <div><label>Size</label><select id="f-size"><option value="">Any Size</option><option value="0-5">Up to 5 Marla</option><option value="6-10">6–10 Marla</option><option value="11-20">11 Marla – 1 Kanal</option><option value="21-999">Above 1 Kanal</option></select></div>
+    <div><label>Sort</label><select id="f-sort"><option value="featured">Featured First</option><option value="new">Newest</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="size">Size: Largest</option></select></div>
+  </div>
+
+  <div class="toolbar">
+    <span class="count" id="count">Loading…</span>
+    <button class="btn ghost small" id="clear">Clear Filters</button>
+    <div class="viewtoggle" id="viewtoggle">
+      <button data-view="" class="active" title="Grid">▦ Grid</button>
+      <button data-view="compact" title="Compact">▤ Small</button>
+      <button data-view="list" title="List">☰ List</button>
+    </div>
+  </div>
+
+  <div class="grid" id="results"></div>
+  <div class="empty" id="empty" hidden>
+    <h3>No property matches your search</h3>
+    <p style="margin:8px 0 16px">Tell us what you are looking for — new listings come in every week.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/923231541588?text=Assalam%20o%20Alaikum%2C%20mujhe%20property%20chahiye.%20Meri%20requirement%20ye%20hai%3A">Send Requirement on WhatsApp</a>
+  </div>
+</div>
+<div id="site-footer"></div>
+<script src="assets/config.js"></script><script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script>
+chrome("properties.html");
+const params = new URLSearchParams(location.search);
+let ALL = [], purpose = params.get("purpose") || "", favOnly = false;
+const $ = id => document.getElementById(id);
+$("f-q").value = params.get("q") || "";
+$("f-type").value = params.get("type") || "";
+$("f-city").value = params.get("city") || "";
+
+function syncPills() {
+  document.querySelectorAll("#purpose-pills .pill").forEach(b => {
+    b.classList.toggle("active", b.dataset.fav ? favOnly : (!favOnly && b.dataset.purpose === purpose));
+  });
+}
+document.querySelectorAll("#purpose-pills .pill").forEach(b => b.onclick = () => {
+  if (b.dataset.fav) { favOnly = !favOnly; } else { purpose = b.dataset.purpose; favOnly = false; }
+  syncPills(); render();
+});
+["f-q","f-type","f-city","f-area","f-price","f-beds","f-size","f-sort"].forEach(id =>
+  $(id).addEventListener("input", render));
+$("clear").onclick = () => {
+  ["f-q","f-type","f-city","f-area","f-price","f-beds","f-size"].forEach(id => $(id).value = "");
+  $("f-sort").value = "featured"; purpose = ""; favOnly = false; syncPills(); render();
+};
+document.querySelectorAll("#viewtoggle button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#viewtoggle button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  $("results").className = "grid " + b.dataset.view;
+});
+
+function render() {
+  const q = $("f-q").value.trim().toLowerCase();
+  const type = $("f-type").value, city = $("f-city").value, area = $("f-area").value;
+  const maxPrice = +$("f-price").value || Infinity, minBeds = +$("f-beds").value || 0;
+  const size = $("f-size").value, sort = $("f-sort").value, favs = getFavs();
+  let list = ALL.filter(p => {
+    if (favOnly && !favs.includes(p.id)) return false;
+    if (purpose && p.purpose !== purpose) return false;
+    if (type && p.type !== type) return false;
+    if (city && p.city !== city) return false;
+    if (area && p.area !== area) return false;
+    if (p.price > maxPrice) return false;
+    if ((p.beds || 0) < minBeds) return false;
+    if (size) { const [lo, hi] = size.split("-").map(Number); if (p.area_marla < lo || p.area_marla > hi) return false; }
+    if (q) {
+      const hay = `${p.title} ${p.area} ${p.city} ${p.type} ${p.area_marla} marla ${fmtArea(p.area_marla)} ${p.purpose === "rent" ? "rent" : "sale buy"}`.toLowerCase();
+      if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
+    }
+    return true;
+  });
+  if (sort === "low") list.sort((a, b) => a.price - b.price);
+  else if (sort === "high") list.sort((a, b) => b.price - a.price);
+  else if (sort === "size") list.sort((a, b) => b.area_marla - a.area_marla);
+  else if (sort === "new") list.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  else list.sort((a, b) => (b.featured - a.featured) || String(b.created_at).localeCompare(String(a.created_at)));
+  $("count").textContent = list.length + (list.length === 1 ? " property" : " properties") + " found";
+  $("results").innerHTML = list.map(cardHTML).join("");
+  $("empty").hidden = list.length > 0;
+}
+loadProperties().then(list => {
+  ALL = list;
+  const areas = [...new Set(list.map(p => p.area))].sort();
+  $("f-area").innerHTML = `<option value="">All Areas</option>` + areas.map(a => `<option>${esc(a)}</option>`).join("");
+  if (params.get("area")) $("f-area").value = params.get("area");
+  syncPills(); render();
+});
+</script>
+</body></html>

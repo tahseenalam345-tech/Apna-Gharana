@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin — Apna Gharana</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232f6b62'/%3E%3Cpath d='M4 11.5 12 5l8 6.5M7 10v8h10v-8' stroke='%23c9a86a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<div id="site-header"></div>
+<div class="wrap">
+  <div class="page-head"><div class="eyebrow">Admin</div><h1>Property Manager</h1>
+  <p>Add, edit and remove listings. Photos &amp; videos upload to Cloudinary once configured.</p></div>
+  <div class="notice" id="mode-notice" style="margin-top:18px"></div>
+
+  <div id="login-box" class="panel" style="max-width:440px" hidden>
+    <h2>Admin Login</h2>
+    <form class="simple" style="border:0;padding:0" onsubmit="return doLogin(event)">
+      <input id="login-email" type="email" required placeholder="Admin email">
+      <input id="login-pass" type="password" required placeholder="Password">
+      <button class="btn" type="submit">Login</button>
+    </form>
+  </div>
+
+  <div id="admin-ui" hidden>
+    <div class="toolbar">
+      <span class="count" id="admin-count"></span>
+      <button class="btn small" onclick="newProperty()">+ Add Property</button>
+      <button class="btn ghost small" onclick="exportJSON()">Export JSON</button>
+      <button class="btn ghost small" id="logout-btn" onclick="doLogout()" hidden>Logout</button>
+    </div>
+    <div class="admin-grid">
+      <div class="admin-list" id="admin-list"></div>
+      <form class="simple" id="prop-form" onsubmit="return saveProperty(event)">
+        <h2 style="color:var(--teal-dark)" id="form-title">Add Property</h2>
+        <input type="hidden" id="p-id">
+        <div><label class="f">Title</label><input id="p-title" required placeholder="5 Marla Brand New House"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><label class="f">Purpose</label><select id="p-purpose"><option value="sale">For Sale</option><option value="rent">For Rent</option></select></div>
+          <div><label class="f">Type</label><select id="p-type"><option>House</option><option>Plot</option><option>Flat</option><option>Portion</option><option>Commercial</option><option>Farmhouse</option></select></div>
+          <div><label class="f">City</label><select id="p-city"><option>Kharian</option><option>Sarai Alamgir</option></select></div>
+          <div><label class="f">Area / Society</label><input id="p-area" required placeholder="New Metro City"></div>
+        </div>
+        <div><label class="f">Address</label><input id="p-address" placeholder="Main Boulevard, New Metro City"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><label class="f">Price (PKR)</label><input id="p-price" type="number" required min="1" placeholder="18500000"></div>
+          <div><label class="f">Size (Marla)</label><input id="p-marla" type="number" required min="0" step="0.5" placeholder="5"></div>
+          <div><label class="f">Bedrooms</label><input id="p-beds" type="number" min="0" value="0"></div>
+          <div><label class="f">Bathrooms</label><input id="p-baths" type="number" min="0" value="0"></div>
+          <div><label class="f">Kitchens</label><input id="p-kitchens" type="number" min="0" value="0"></div>
+          <div><label class="f">Floors</label><input id="p-floors" type="number" min="0" value="0"></div>
+          <div><label class="f">Parking</label><input id="p-parking" type="number" min="0" value="0"></div>
+          <div><label class="f">Status</label><select id="p-status"><option value="available">Available</option><option value="sold">Sold / Rented</option><option value="draft">Draft</option></select></div>
+        </div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px">
+          <label><input type="checkbox" id="p-verified"> ✓ Verified</label>
+          <label><input type="checkbox" id="p-featured"> ⭐ Featured</label>
+          <label><input type="checkbox" id="p-furnished"> Furnished</label>
+        </div>
+        <div><label class="f">Photos — upload (Cloudinary)</label>
+          <input id="p-files" type="file" accept="image/*,video/*" multiple>
+          <p style="font-size:13px;color:var(--muted)" id="upload-hint"></p>
+          <div id="upload-preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+        </div>
+        <div><label class="f">Photo URLs (one per line)</label><textarea id="p-images" rows="3" placeholder="https://…"></textarea></div>
+        <div><label class="f">Video URL (optional)</label><input id="p-video" placeholder="https://…mp4"></div>
+        <div><label class="f">Features (comma separated)</label><input id="p-features" placeholder="Corner, Near Park, Gas Available"></div>
+        <div><label class="f">Nearby (comma separated)</label><input id="p-nearby" placeholder="School 5 min, Market 3 min"></div>
+        <div><label class="f">Description</label><textarea id="p-desc" rows="4"></textarea></div>
+        <button class="btn" type="submit">Save Property</button>
+      </form>
+    </div>
+  </div>
+</div>
+<div id="site-footer"></div>
+<script src="assets/config.js"></script><script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script>
+chrome("");
+const $ = id => document.getElementById(id);
+const hasSupabase = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
+const hasCloudinary = !!(CFG.cloudinaryCloudName && CFG.cloudinaryUploadPreset);
+let LIST = [], token = sessionStorage.getItem("ag_admin_token") || "";
+
+$("mode-notice").innerHTML = hasSupabase
+  ? "🟢 <b>Live mode:</b> Supabase connected — changes save to the database." + (hasCloudinary ? " Cloudinary uploads ready." : " Cloudinary keys pending — photo URLs paste karen.")
+  : "🟡 <b>Demo mode:</b> Supabase/Cloudinary keys abhi add nahi huin (assets/config.js). Listings is browser mein save hongi aur site par isi device par nazar ayengi. Keys milte hi live ho jayega.";
+$("upload-hint").textContent = hasCloudinary
+  ? "Photos/videos seedha Cloudinary par upload hongi."
+  : "Cloudinary configure honay par yahan se upload hoga. Abhi photo URLs neeche paste karen.";
+
+function showUI() {
+  const loggedIn = !hasSupabase || !!token;
+  $("login-box").hidden = loggedIn;
+  $("admin-ui").hidden = !loggedIn;
+  $("logout-btn").hidden = !hasSupabase;
+}
+async function doLogin(e) {
+  e.preventDefault();
+  const r = await fetch(`${CFG.supabaseUrl}/auth/v1/token?grant_type=password`, {
+    method: "POST", headers: { apikey: CFG.supabaseAnonKey, "Content-Type": "application/json" },
+    body: JSON.stringify({ email: $("login-email").value, password: $("login-pass").value })
+  });
+  const data = await r.json();
+  if (r.ok && data.access_token) {
+    token = data.access_token; sessionStorage.setItem("ag_admin_token", token);
+    toast("Welcome ✓"); showUI(); refresh();
+  } else toast("Login failed — email/password check karen");
+  return false;
+}
+function doLogout() { token = ""; sessionStorage.removeItem("ag_admin_token"); showUI(); }
+
+async function refresh() {
+  LIST = await loadProperties();
+  $("admin-count").textContent = LIST.length + " properties";
+  $("admin-list").innerHTML = LIST.map(p => `
+    <div class="admin-row">
+      <img src="${esc((p.images || [])[0] || "")}" alt="">
+      <div class="meta"><b>${esc(p.title)}</b>
+      <span>${fmtPrice(p.price)}${p.purpose === "rent" ? "/mo" : ""} · ${esc(p.area)}, ${esc(p.city)} · ${p.status || "available"}${p.featured ? " · ⭐" : ""}</span></div>
+      <button class="btn ghost small" onclick="editProperty('${esc(p.id)}')">Edit</button>
+      <button class="btn ghost small" style="color:#a33;border-color:#d9a" onclick="deleteProperty('${esc(p.id)}')">Delete</button>
+    </div>`).join("") || `<div class="empty">No properties yet — Add Property se shuru karen.</div>`;
+}
+function persistLocal() { localStorage.setItem("ag_local_properties", JSON.stringify(LIST)); }
+async function supabaseWrite(method, path, body) {
+  const r = await fetch(`${CFG.supabaseUrl}/rest/v1/${path}`, {
+    method, headers: { apikey: CFG.supabaseAnonKey, Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json", Prefer: "return=representation" },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json().catch(() => null);
+}
+
+function fillForm(p) {
+  $("form-title").textContent = p ? "Edit Property" : "Add Property";
+  $("p-id").value = p?.id || "";
+  $("p-title").value = p?.title || ""; $("p-purpose").value = p?.purpose || "sale";
+  $("p-type").value = p?.type || "House"; $("p-city").value = p?.city || "Kharian";
+  $("p-area").value = p?.area || ""; $("p-address").value = p?.address || "";
+  $("p-price").value = p?.price || ""; $("p-marla").value = p?.area_marla || "";
+  $("p-beds").value = p?.beds || 0; $("p-baths").value = p?.baths || 0;
+  $("p-kitchens").value = p?.kitchens || 0; $("p-floors").value = p?.floors || 0;
+  $("p-parking").value = p?.parking || 0; $("p-status").value = p?.status || "available";
+  $("p-verified").checked = !!p?.verified; $("p-featured").checked = !!p?.featured;
+  $("p-furnished").checked = !!p?.furnished;
+  $("p-images").value = (p?.images || []).join("\n");
+  $("p-video").value = p?.video_url || "";
+  $("p-features").value = (p?.features || []).join(", ");
+  $("p-nearby").value = (p?.nearby || []).join(", ");
+  $("p-desc").value = p?.description || "";
+  $("upload-preview").innerHTML = "";
+  document.getElementById("prop-form").scrollIntoView({ behavior: "smooth" });
+}
+function newProperty() { fillForm(null); }
+function editProperty(id) { fillForm(LIST.find(p => p.id === id)); }
+
+async function uploadFiles() {
+  const files = [...$("p-files").files];
+  if (!files.length) return [];
+  if (!hasCloudinary) { toast("Cloudinary keys pending — photo URLs paste karen"); return []; }
+  const urls = [];
+  for (const f of files) {
+    toast("Uploading " + f.name + "…");
+    const fd = new FormData();
+    fd.append("file", f); fd.append("upload_preset", CFG.cloudinaryUploadPreset);
+    const kind = f.type.startsWith("video") ? "video" : "image";
+    const r = await fetch(`https://api.cloudinary.com/v1_1/${CFG.cloudinaryCloudName}/${kind}/upload`, { method: "POST", body: fd });
+    const data = await r.json();
+    if (data.secure_url) {
+      if (kind === "video") $("p-video").value = data.secure_url; else urls.push(data.secure_url);
+      $("upload-preview").innerHTML += kind === "video"
+        ? `<span class="pill">▶ ${esc(f.name)}</span>`
+        : `<img src="${data.secure_url}" style="width:74px;height:54px;object-fit:cover;border-radius:8px">`;
+    } else toast("Upload failed: " + f.name);
+  }
+  return urls;
+}
+
+async function saveProperty(e) {
+  e.preventDefault();
+  const uploaded = await uploadFiles();
+  const images = $("p-images").value.split("\n").map(s => s.trim()).filter(Boolean).concat(uploaded);
+  const title = $("p-title").value.trim();
+  const p = {
+    id: $("p-id").value || "ag-" + Date.now().toString(36),
+    slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    title, purpose: $("p-purpose").value, type: $("p-type").value, city: $("p-city").value,
+    area: $("p-area").value.trim(), address: $("p-address").value.trim(),
+    price: +$("p-price").value, area_marla: +$("p-marla").value,
+    beds: +$("p-beds").value, baths: +$("p-baths").value, kitchens: +$("p-kitchens").value,
+    floors: +$("p-floors").value, parking: +$("p-parking").value, status: $("p-status").value,
+    verified: $("p-verified").checked, featured: $("p-featured").checked, furnished: $("p-furnished").checked,
+    images, video_url: $("p-video").value.trim(),
+    features: $("p-features").value.split(",").map(s => s.trim()).filter(Boolean),
+    nearby: $("p-nearby").value.split(",").map(s => s.trim()).filter(Boolean),
+    description: $("p-desc").value.trim(),
+    created_at: (LIST.find(x => x.id === $("p-id").value)?.created_at) || new Date().toISOString().slice(0, 10)
+  };
+  try {
+    if (hasSupabase) {
+      const exists = LIST.some(x => x.id === p.id);
+      if (exists) await supabaseWrite("PATCH", `properties?id=eq.${encodeURIComponent(p.id)}`, p);
+      else await supabaseWrite("POST", "properties", p);
+    } else {
+      const i = LIST.findIndex(x => x.id === p.id);
+      if (i >= 0) LIST[i] = p; else LIST.unshift(p);
+      persistLocal();
+    }
+    toast("Property saved ✓"); fillForm(null); refresh();
+  } catch (err) { toast("Save failed — " + err.message.slice(0, 90)); }
+  return false;
+}
+async function deleteProperty(id) {
+  if (!confirm("Ye property delete kar den?")) return;
+  try {
+    if (hasSupabase) await supabaseWrite("DELETE", `properties?id=eq.${encodeURIComponent(id)}`);
+    else { LIST = LIST.filter(p => p.id !== id); persistLocal(); }
+    toast("Deleted"); refresh();
+  } catch (err) { toast("Delete failed — " + err.message.slice(0, 90)); }
+}
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(LIST, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "apna-gharana-properties.json"; a.click();
+}
+showUI(); if (!hasSupabase || token) refresh();
+</script>
+</body></html>
