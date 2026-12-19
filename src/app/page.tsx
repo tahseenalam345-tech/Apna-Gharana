@@ -40,7 +40,7 @@ export default async function Home(){
             <div className="relative z-20 flex flex-col justify-center lg:max-w-[540px] gap-2.5 sm:gap-3 min-w-0">
               <h1 className="hero-headline flex flex-col items-start cursor-default">
                 <span className="block select-none hero-rise"><span className="headline-shine-word headline-shine-dark headline-word-1">Find your</span></span>
-                <span className="block select-none ml-[0.32em] sm:ml-[0.45em] hero-rise whitespace-nowrap" style={{animationDelay:".08s",lineHeight:1.02}}><span className="headline-shine-word headline-shine-accent headline-word-2" style={{fontSize:"1.22em",letterSpacing:"0.01em"}}>DREAM</span>{" "}<span className="headline-shine-word headline-shine-dark headline-word-3">home.</span></span>
+                <span className="block select-none hero-rise whitespace-nowrap" style={{animationDelay:".08s",lineHeight:1.02}}><span className="headline-shine-word headline-shine-accent headline-word-2" style={{fontSize:"1.22em",letterSpacing:"0.01em"}}>DREAM</span>{" "}<span className="headline-shine-word headline-shine-dark headline-word-3">home.</span></span>
               </h1>
               <div className="inline-flex items-center gap-2 sm:gap-3 self-start flex-wrap hero-rise" style={{transform:"rotate(-1.5deg)",animationDelay:".12s"}}>
                 <div className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-xl sm:rounded-2xl"
