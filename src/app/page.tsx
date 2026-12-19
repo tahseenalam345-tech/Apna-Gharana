@@ -20,7 +20,7 @@ export default async function Home(){
           style={{border:"none",background:"linear-gradient(150deg, rgba(255,253,248,.68) 0%, rgba(250,246,238,.42) 50%, rgba(233,239,230,.28) 100%)",
             boxShadow:"0 24px 60px -12px rgba(13,59,52,.12), inset 0 1px 1px rgba(255,255,255,.95)",
             backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",
-            paddingTop:"clamp(36px,4vw,46px)",paddingBottom:"clamp(28px,3.2vw,40px)",
+            paddingTop:"clamp(36px,4vw,46px)",paddingBottom:"clamp(12px,1.6vw,20px)",
             paddingLeft:"clamp(1.1rem,4vw,2.5rem)",paddingRight:"clamp(1.1rem,4vw,2.5rem)"}}>
           <div className="pointer-events-none absolute inset-0" aria-hidden="true"
             style={{backgroundImage:"radial-gradient(rgba(127,140,128,.38) 1.1px, transparent 1.1px)",backgroundSize:"22px 22px"}}/>
@@ -39,9 +39,9 @@ export default async function Home(){
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[54%_46%] gap-4 lg:gap-6 items-center">
             <div className="relative z-20 flex flex-col justify-center lg:max-w-[540px] gap-2.5 sm:gap-3 min-w-0">
               <h1 className="hero-headline flex flex-col items-start cursor-default">
-                <span className="block select-none hero-rise"><span className="headline-shine-word headline-shine-dark headline-word-1">Find</span></span>
-                <span className="block select-none ml-[0.85em] sm:ml-[1.15em] hero-rise" style={{animationDelay:".08s"}}><span className="headline-shine-word headline-shine-accent headline-word-2">your dream</span></span>
-                <span className="block select-none ml-[1.7em] sm:ml-[2.3em] hero-rise" style={{animationDelay:".16s"}}><span className="headline-shine-word headline-shine-dark headline-word-3">home.</span></span>
+                <span className="block select-none hero-rise"><span className="headline-shine-word headline-shine-dark headline-word-1">Find your</span></span>
+                <span className="block select-none ml-[0.55em] sm:ml-[0.8em] hero-rise" style={{animationDelay:".08s",fontSize:"1.38em",lineHeight:.95}}><span className="headline-shine-word headline-shine-accent headline-word-2">dream</span></span>
+                <span className="block select-none ml-[1.55em] sm:ml-[2.15em] hero-rise" style={{animationDelay:".16s"}}><span className="headline-shine-word headline-shine-dark headline-word-3">home.</span></span>
               </h1>
               <div className="inline-flex items-center gap-2 sm:gap-3 self-start flex-wrap hero-rise" style={{transform:"rotate(-1.5deg)",animationDelay:".12s"}}>
                 <div className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-xl sm:rounded-2xl"
@@ -98,8 +98,8 @@ export default async function Home(){
             </div>
           </div>
           {/* Giant outline watermark */}
-          <div className="pointer-events-none absolute -bottom-1 sm:-bottom-2 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 select-none overflow-hidden text-center w-full sm:w-auto" aria-hidden="true">
-            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(1.9rem,5.5vw,5rem)"}}>Apna Gharana</span>
+          <div className="pointer-events-none relative z-0 mt-1 sm:-mt-2 select-none text-center sm:text-right" aria-hidden="true">
+            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(1.65rem,5vw,4rem)"}}>Apna Gharana</span>
           </div>
         </div>
       </div>
