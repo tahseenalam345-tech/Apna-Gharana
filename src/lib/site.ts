@@ -9,7 +9,7 @@ export const SITE = {
   whatsapp2: "923038151233",
   email: "apnagharanaconsultant573@gmail.com",
   address: "Main Boulevard, New Metro City, Kharian & Sarai Alamgir",
-  logo: "https://res.cloudinary.com/duo55lhwh/image/upload/v1797651857/apna-gharana/hjff5yek6w8kygaxm2xt.jpg",
+  logo: "https://res.cloudinary.com/duo55lhwh/image/upload/f_auto,q_auto,w_256/v1797651857/apna-gharana/hjff5yek6w8kygaxm2xt.jpg",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://apna-gharana.vercel.app",
 };
 export const wa = (msg: string) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;

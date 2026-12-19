@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Marcellus, Inter, Manrope } from "next/font/google";
+import { Marcellus, Manrope } from "next/font/google";
 import Header from "@/components/Header"; import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site"; import "./globals.css";
 const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], weight: ["400","600","700","800"], variable: "--font-manrope", display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: "Apna Gharana Real Estate & Builders — Houses & Plots in Kharian, Sarai Alamgir, New Metro City", template: "%s | Apna Gharana Kharian" },
@@ -24,7 +23,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "RealEstateAgent", n
   address: { "@type": "PostalAddress", streetAddress: "Main Boulevard, New Metro City", addressLocality: "Kharian", addressRegion: "Punjab", addressCountry: "PK" },
   areaServed: ["Kharian","Sarai Alamgir","New Metro City","Grand City"], priceRange: "Rs 30,000 – Rs 4.5 Crore" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={`${marcellus.variable} ${inter.variable} ${manrope.variable}`}><body>
+  return <html lang="en" className={`${marcellus.variable} ${manrope.variable}`}><body>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}/>
     <Header/><main>{children}</main><Footer/>
   </body></html>;

@@ -3,7 +3,7 @@
   --color-ivory: #faf6ee; --color-cream: #fffdf8; --color-teal: #14524a;
   --color-teal-dark: #0d3b34; --color-sage: #7fa89b; --color-bronze: #b07d3c;
   --font-serif: var(--font-marcellus), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
 }
 body { background: var(--color-ivory); color: #21302c; font-family: var(--font-sans); }
 .dotgrid { background-image: radial-gradient(#d9cdb2 1px, transparent 1px); background-size: 22px 22px; }
@@ -29,7 +29,7 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .bg-page-property { background: linear-gradient(180deg,#f4ead3 0%,#faf6ee 380px); }
 
 /* ===== Liquid glass UI — frosted, translucent, 3D depth ===== */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+body::before{content:"";position:absolute;inset:0;height:100%;z-index:-1;pointer-events:none;
   background:
    radial-gradient(560px 380px at 8% -4%, rgba(127,168,155,.42), transparent 65%),
    radial-gradient(520px 360px at 96% 12%, rgba(201,154,75,.34), transparent 65%),
@@ -72,14 +72,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   box-shadow:0 12px 24px -10px rgba(26,168,81,.65),0 3px 8px -3px rgba(26,168,81,.5),
    inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 6px rgba(0,0,0,.22);}
 .btn-glass{color:#0d3b34;background:linear-gradient(135deg,rgba(255,253,248,.85),rgba(255,255,255,.5));
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  
   border:1px solid rgba(255,255,255,.8);
   box-shadow:0 10px 22px -12px rgba(13,59,52,.45),inset 0 1px 0 #fff,inset 0 -2px 5px rgba(176,125,60,.18);
   transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s;}
 .btn-glass:hover{transform:translateY(-2px);box-shadow:0 16px 28px -12px rgba(13,59,52,.5),inset 0 1px 0 #fff;}
 .btn-glass:active{transform:scale(.96);}
 .pill-glass{background:linear-gradient(135deg,rgba(255,253,248,.8),rgba(255,255,255,.42));
-  -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+  
   border:1px solid rgba(255,255,255,.75);color:#0d3b34;
   box-shadow:0 8px 18px -10px rgba(13,59,52,.4),inset 0 1px 0 #fff;
   transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;}
@@ -89,7 +89,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(160deg,#1d6a5e,#14524a 60%,#0d3b34);
   box-shadow:0 10px 20px -9px rgba(13,59,52,.65),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.25);}
 .card-liquid{background:linear-gradient(150deg,rgba(255,253,248,.82),rgba(255,255,255,.46) 60%,rgba(233,239,230,.52));
-  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  
   border:1px solid rgba(255,255,255,.74);
   box-shadow:0 20px 42px -20px rgba(13,59,52,.42),0 4px 12px -6px rgba(13,59,52,.2),
    inset 0 1px 0 rgba(255,255,255,.95);
@@ -100,15 +100,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .card-liquid img{transition:transform .5s ease;}
 .card-liquid:hover img{transform:scale(1.06);}
 .badge-glass{background:linear-gradient(135deg,rgba(255,253,248,.88),rgba(255,255,255,.55));
-  -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);
+  
   border:1px solid rgba(255,255,255,.8);color:#14524a;
   box-shadow:0 8px 18px -9px rgba(13,59,52,.5),inset 0 1px 0 #fff;}
 .badge-liquid{color:#fff;background:linear-gradient(160deg,rgba(29,106,94,.92),rgba(13,59,52,.92));
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  
   border:1px solid rgba(255,255,255,.35);
   box-shadow:0 8px 18px -9px rgba(13,59,52,.65),inset 0 1px 0 rgba(255,255,255,.5);}
 .input-glass{background:linear-gradient(135deg,rgba(255,253,248,.85),rgba(255,255,255,.55));
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  
   border:1px solid rgba(255,255,255,.8);
   box-shadow:inset 0 2px 6px rgba(13,59,52,.08),0 10px 24px -14px rgba(13,59,52,.4),inset 0 1px 0 #fff;}
 .input-glass:focus-within{box-shadow:inset 0 2px 6px rgba(13,59,52,.08),0 0 0 3px rgba(176,125,60,.35),0 12px 26px -14px rgba(13,59,52,.45);}
@@ -123,7 +123,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .btn-pill-dark:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,0.35),0 2px 6px rgba(7,24,23,0.20)}
 
 /* ===== Hero — KoDriftDev treatment, teal/bronze colors ===== */
-.hero-headline{font-family:var(--font-manrope),var(--font-inter),sans-serif;font-weight:800;
+.hero-headline{font-family:var(--font-manrope),sans-serif;font-weight:800;
   font-size:clamp(2.15rem,10vw,3.3rem);line-height:.92;letter-spacing:-.055em;color:#12211d}
 @media(min-width:1024px){.hero-headline{font-size:clamp(2.9rem,3.7vw,3.85rem)}}
 .headline-shine-word{position:relative;display:inline-block;cursor:default;transition:filter .3s ease}
@@ -154,7 +154,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 a:hover .btn-arrow{transform:translateX(3px)}
 .hero-rise{animation:hero-rise .65s cubic-bezier(.22,1,.36,1) both}
 @keyframes hero-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.hero-watermark{font-family:var(--font-manrope),var(--font-inter),sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.85;
+.hero-watermark{font-family:var(--font-manrope),sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.85;
   color:rgba(255,255,255,.42);-webkit-text-stroke:1.5px rgba(255,255,255,.90);
   text-shadow:0 4px 24px rgba(20,82,74,.28),0 1px 2px rgba(13,59,52,.18)}
 @media (prefers-reduced-motion:reduce){.hero-rise{animation:none}.hero-headline:hover .headline-shine-dark,.hero-headline:hover .headline-shine-accent{animation:none}}
@@ -181,3 +181,15 @@ a:hover .btn-arrow{transform:translateX(3px)}
 @media(max-width:639px){.announcement-marquee-item{font-size:13px;padding:0 22px}
   .announcement-marquee-track{animation-duration:18s}}
 @media (prefers-reduced-motion:reduce){.announcement-marquee-track{animation:none}}
+
+/* ===== Performance pass — same look, smooth scroll ===== */
+.card-rise{animation:card-rise .4s cubic-bezier(.22,1,.36,1) both}
+@keyframes card-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card-rise{animation:none}}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+@media(max-width:767px){
+  .glass,.glass-nav,.glass-header{backdrop-filter:blur(10px) saturate(150%);-webkit-backdrop-filter:blur(10px) saturate(150%)}
+  .card-liquid{box-shadow:0 10px 24px -14px rgba(13,59,52,.35),inset 0 1px 0 rgba(255,255,255,.95)}
+  .card-liquid:hover{transform:none}
+  .card-liquid:hover img{transform:none}
+}

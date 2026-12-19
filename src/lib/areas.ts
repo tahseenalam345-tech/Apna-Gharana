@@ -1,5 +1,5 @@
 import type { Property } from "./data";
-const U = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`;
+const U = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=70`;
 export interface AreaInfo {
   slug: string; name: string; tagline: string; image: string;
   about: string; highlights: string[]; match: (p: Property) => boolean;

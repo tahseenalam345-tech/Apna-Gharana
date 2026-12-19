@@ -88,7 +88,7 @@ export default async function Home(){
                 <div className="absolute inset-0 rounded-[1.8rem] glass" aria-hidden="true" style={{transform:"rotate(4deg) translate(10px,8px)"}}/>
                 <div className="relative rounded-[1.8rem] p-2 glass" style={{transform:"rotate(-2deg)"}}>
                   <div className="relative aspect-[16/9] lg:aspect-[4/3] rounded-[1.4rem] overflow-hidden">
-                    <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=75" alt="Modern house for sale in New Metro City, Kharian" fill priority sizes="(max-width:640px) 92vw, 520px" className="object-cover"/>
+                    <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=70" alt="Modern house for sale in New Metro City, Kharian" fill priority sizes="(max-width:640px) 92vw, 520px" className="object-cover"/>
                   </div>
                   <div className="absolute left-4 bottom-4 badge-liquid text-[11px] font-bold px-3 py-1.5 rounded-full">✓ Verified Listings</div>
                   <div className="absolute right-4 top-4 badge-glass text-[11px] font-bold px-3 py-1.5 rounded-full">New Metro City</div>

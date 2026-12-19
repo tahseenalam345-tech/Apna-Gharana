@@ -1,13 +1,10 @@
-"use client";
-import Link from "next/link"; import Image from "next/image"; import { motion } from "framer-motion";
-import { BedDouble, Bath, Ruler, MapPin, BadgeCheck } from "lucide-react";
+import Link from "next/link"; import Image from "next/image"; import { BedDouble, Bath, Ruler, MapPin, BadgeCheck } from "lucide-react";
 import type { Property } from "@/lib/data"; import { fmtPKR, sizeLabel } from "@/lib/site";
 export default function PropertyCard({ p, variant = "grid" }: { p: Property; variant?: "grid" | "2x2" | "list" }) {
   const list = variant === "list"; const compact = variant === "grid"; const large = variant === "2x2";
-  return <motion.article initial={{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.35}}
-    className={`card-liquid rounded-2xl overflow-hidden ${list ? "flex" : ""}`}>
+  return <article className={`card-liquid card-rise rounded-2xl overflow-hidden ${list ? "flex" : ""}`}>
     <Link href={`/property/${p.slug}`} className={list ? "relative shrink-0 w-[34%] sm:w-[300px] min-h-[112px]" : `block relative ${large ? "aspect-[16/9]" : "aspect-[16/10]"}`}>
-      <Image src={p.images[0]} alt={`${p.title} in ${p.area}, ${p.city}`} fill sizes="(max-width:640px) 100vw, 33vw" className="object-cover"/>
+      <Image src={p.images[0]} alt={`${p.title} in ${p.area}, ${p.city}`} fill sizes={list?"(max-width:640px) 34vw, 300px":large?"(max-width:640px) 92vw, 50vw":"(max-width:640px) 46vw, 33vw"} quality={68} className="object-cover"/>
       <span className={`absolute top-2 left-2 font-semibold badge-liquid rounded-full whitespace-nowrap ${compact || list ? "text-[9px] px-1.5 py-0.5" : "text-[11px] px-2.5 py-1"}`}>{p.purpose==="rent"?"For Rent":"For Sale"}</span>
       {p.verified && !list && <span aria-label="Verified" className={`absolute top-2 right-2 inline-flex items-center gap-1 font-semibold badge-glass rounded-full whitespace-nowrap ${compact ? "text-[9px] px-1.5 py-0.5" : "text-[11px] px-2.5 py-1"}`}><BadgeCheck size={compact ? 11 : 13}/>{compact ? "" : "Verified"}</span>}
     </Link>
@@ -21,5 +18,5 @@ export default function PropertyCard({ p, variant = "grid" }: { p: Property; var
         {p.baths>0 && <span className="inline-flex items-center gap-1" title="Bathrooms"><Bath size={13}/>{p.baths}</span>}
       </p>
     </div>
-  </motion.article>;
+  </article>;
 }

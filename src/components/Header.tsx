@@ -2,7 +2,6 @@
 import Link from "next/link"; import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { X, Phone } from "lucide-react"; import { SITE, wa } from "@/lib/site";
 const NAV = [["Home","/"],["Properties","/properties"],["Services","/services"],["About","/about"],["Contact","/contact"]];
 export default function Header(){
@@ -14,7 +13,7 @@ export default function Header(){
     return ()=>{ document.body.style.overflow = ""; };
   },[open]);
   useEffect(()=>{
-    const onScroll=()=>setIsScrolled(window.scrollY>24);
+    let ticking=false; const onScroll=()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ setIsScrolled(prev=>{ const v=window.scrollY>24; return prev===v?prev:v; }); ticking=false; }); };
     onScroll();
     window.addEventListener("scroll",onScroll,{passive:true});
     return ()=>window.removeEventListener("scroll",onScroll);
@@ -110,16 +109,12 @@ export default function Header(){
     </div>
   </header>
 
-  <AnimatePresence>
-    {open && (
-      <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
-        <motion.button aria-label="Close menu" onClick={()=>setOpen(false)}
-          initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:0.2}}
-          className="absolute inset-0 w-full h-full bg-teal-dark/35 backdrop-blur-sm cursor-default"/>
-        <motion.aside
-          initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}}
-          transition={{type:"tween",duration:0.28,ease:[0.32,0.72,0,1]}}
-          className="absolute right-0 top-0 h-full w-1/2 min-w-[190px] glass flex flex-col px-4 py-4" style={{border:"none"}}>
+  <div className={`fixed inset-0 z-50 md:hidden ${open?"":"pointer-events-none"}`} role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden={!open}>
+        <button aria-label="Close menu" onClick={()=>setOpen(false)} tabIndex={open?0:-1}
+          className="absolute inset-0 w-full h-full bg-teal-dark/35 cursor-default transition-opacity duration-200"
+          style={{opacity:open?1:0}}/>
+        <aside className="absolute right-0 top-0 h-full w-1/2 min-w-[190px] glass flex flex-col px-4 py-4"
+          style={{border:"none",transform:open?"translateX(0)":"translateX(105%)",transition:"transform .28s cubic-bezier(.32,.72,0,1)",visibility:open?"visible":"hidden"}}>
           <div className="flex items-start justify-between gap-2">
             <span className="flex flex-col items-start gap-1.5 min-w-0">
               <Image src={SITE.logo} alt="Apna Gharana logo" width={44} height={44} className="rounded-full object-cover"/>
@@ -148,9 +143,7 @@ export default function Header(){
             <a href={`tel:+${SITE.whatsapp}`} className="flex items-center gap-1.5 hover:text-bronze"><Phone size={12}/><span dir="ltr" className="ltr-num">{SITE.phone}</span></a>
             <a href={`tel:+${SITE.whatsapp2}`} className="flex items-center gap-1.5 hover:text-bronze"><Phone size={12}/><span dir="ltr" className="ltr-num">{SITE.phone2}</span></a>
           </div>
-        </motion.aside>
+        </aside>
       </div>
-    )}
-  </AnimatePresence>
   </>;
 }
