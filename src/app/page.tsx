@@ -98,8 +98,8 @@ export default async function Home(){
             </div>
           </div>
           {/* Giant outline watermark */}
-          <div className="pointer-events-none relative z-0 -mt-2 sm:-mt-6 -mb-[0.30em] select-none text-center sm:text-right overflow-hidden" aria-hidden="true">
-            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(2.9rem,10.5vw,10rem)"}}>Apna Gharana</span>
+          <div className="pointer-events-none relative z-0 -mt-1 sm:-mt-4 -mb-[0.42em] select-none text-right" aria-hidden="true">
+            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(2.3rem,7vw,5.2rem)"}}>Apna Gharana</span>
           </div>
         </div>
       </div>
