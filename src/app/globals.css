@@ -36,6 +36,7 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .panel-services{background:linear-gradient(160deg,#e9f2ea 0%,#dfece2 55%,#d3e6da 100%);border-color:rgba(20,82,74,.16)}
 .panel-trends{background:linear-gradient(160deg,#eef3f1 0%,#e2ece7 50%,#f3e9d2 115%);border-color:rgba(20,82,74,.18)}
 .panel-latest{background:linear-gradient(165deg,#fdf8ec 0%,#f8efdb 55%,#f2e4c6 100%);border-color:rgba(176,125,60,.18)}
+.panel-trust{background:linear-gradient(160deg,#fdf6ea 0%,#f6e8d2 48%,#e9e4cf 100%);border-color:rgba(176,125,60,.22)}
 .panel-cta{background:linear-gradient(165deg,#f4f6ef 0%,#e9efe6 55%,#dde9df 100%)}
 
 /* ===== Liquid glass UI — frosted, translucent, 3D depth ===== */
