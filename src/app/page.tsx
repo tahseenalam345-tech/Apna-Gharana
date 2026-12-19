@@ -26,8 +26,8 @@ export default async function Home(){
             style={{backgroundImage:"radial-gradient(rgba(127,140,128,.38) 1.1px, transparent 1.1px)",backgroundSize:"22px 22px"}}/>
           <div className="pointer-events-none absolute -bottom-28 -right-20 rounded-full" aria-hidden="true"
             style={{width:"720px",height:"560px",background:"radial-gradient(circle at center, rgba(47,163,138,.48) 0%, rgba(20,82,74,.34) 32%, rgba(13,59,52,.20) 60%, rgba(176,125,60,.12) 80%, transparent 100%)",filter:"blur(75px)"}}/>
-          <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-40" aria-hidden="true"
-            style={{background:"linear-gradient(to top, rgba(20,82,74,.12) 0%, rgba(201,154,75,.06) 45%, transparent 100%)"}}/>
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-56" aria-hidden="true"
+            style={{background:"linear-gradient(to top, rgba(18,131,107,.55) 0%, rgba(47,163,138,.38) 38%, rgba(201,154,75,.14) 68%, transparent 100%)"}}/>
           {/* Welcome line — KoDriftDev particle typography slot */}
           <div className="absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-[680px] text-center">
             <span className="inline-block px-4 py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-[0.14em] uppercase"
@@ -98,8 +98,8 @@ export default async function Home(){
             </div>
           </div>
           {/* Giant outline watermark */}
-          <div className="pointer-events-none relative z-0 -mt-1 sm:-mt-4 -mb-[0.42em] select-none text-right" aria-hidden="true">
-            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(2.3rem,7vw,5.2rem)"}}>Apna Gharana</span>
+          <div className="pointer-events-none relative z-0 -mt-2 sm:-mt-6 -mb-[0.30em] select-none text-center sm:text-right overflow-hidden" aria-hidden="true">
+            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(2.9rem,10.5vw,10rem)"}}>Apna Gharana</span>
           </div>
         </div>
       </div>
