@@ -124,8 +124,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 /* ===== Hero — KoDriftDev treatment, teal/bronze colors ===== */
 .hero-headline{font-family:var(--font-manrope),var(--font-inter),sans-serif;font-weight:800;
-  font-size:clamp(2.85rem,13vw,5.6rem);line-height:.94;letter-spacing:-.055em;color:#12211d}
-@media(min-width:1024px){.hero-headline{font-size:clamp(4.2rem,5.6vw,5.6rem)}}
+  font-size:clamp(2.15rem,10vw,3.3rem);line-height:.92;letter-spacing:-.055em;color:#12211d}
+@media(min-width:1024px){.hero-headline{font-size:clamp(2.9rem,3.7vw,3.85rem)}}
 .headline-shine-word{position:relative;display:inline-block;cursor:default;transition:filter .3s ease}
 .headline-shine-dark{background:linear-gradient(115deg,#12211d 0%,#12211d 36%,rgba(255,255,255,.92) 50%,#12211d 64%,#12211d 100%);
   background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
