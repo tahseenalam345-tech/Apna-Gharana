@@ -20,7 +20,7 @@ export default async function Home(){
           style={{border:"none",background:"linear-gradient(150deg, rgba(255,253,248,.68) 0%, rgba(250,246,238,.42) 50%, rgba(233,239,230,.28) 100%)",
             boxShadow:"0 24px 60px -12px rgba(13,59,52,.12), inset 0 1px 1px rgba(255,255,255,.95)",
             backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",
-            paddingTop:"clamp(26px,4vw,46px)",paddingBottom:"clamp(8px,1.6vw,20px)",
+            paddingTop:"clamp(14px,4vw,46px)",paddingBottom:"clamp(8px,1.6vw,20px)",
             paddingLeft:"clamp(1.1rem,4vw,2.5rem)",paddingRight:"clamp(1.1rem,4vw,2.5rem)"}}>
           <div className="pointer-events-none absolute inset-0" aria-hidden="true"
             style={{backgroundImage:"radial-gradient(rgba(127,140,128,.38) 1.1px, transparent 1.1px)",backgroundSize:"22px 22px"}}/>
@@ -29,7 +29,7 @@ export default async function Home(){
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-56" aria-hidden="true"
             style={{background:"linear-gradient(to top, rgba(18,131,107,.55) 0%, rgba(47,163,138,.38) 38%, rgba(201,154,75,.14) 68%, transparent 100%)"}}/>
           {/* Welcome line — KoDriftDev particle typography slot */}
-          <div className="absolute top-2 sm:top-3 left-[clamp(1.1rem,4vw,2.5rem)] z-30 text-left">
+          <div className="relative z-30 text-left mb-2.5 sm:mb-0 sm:absolute sm:top-3 sm:left-[clamp(1.1rem,4vw,2.5rem)]">
             <span className="inline-block px-4 py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-[0.14em] uppercase"
               style={{fontFamily:"var(--font-manrope),sans-serif",
                 background:"radial-gradient(ellipse 80% 100% at center, rgba(253,249,239,.97) 0%, rgba(253,249,239,.9) 55%, transparent 100%)"}}>
@@ -61,7 +61,7 @@ export default async function Home(){
                   <span className="text-[12px] font-bold text-white tracking-wide">Real Estate &amp; Builders</span>
                 </div>
               </div>
-              <p className="hero-rise" style={{fontSize:"clamp(13px,1.2vw,15px)",lineHeight:1.45,color:"rgba(18,33,29,.68)",maxWidth:"430px",animationDelay:".18s"}}>
+              <p className="hero-rise" style={{fontSize:"clamp(12.5px,1.2vw,15px)",lineHeight:1.4,color:"rgba(18,33,29,.68)",maxWidth:"430px",animationDelay:".18s"}}>
                 Verified houses, plots &amp; commercial property in New Metro City, Grand City, Kharian and Sarai Alamgir.
               </p>
               <p className="text-bronze -mt-1 text-xs sm:text-sm break-words" lang="ur" dir="rtl" style={{maxWidth:"430px"}}>{SITE.urduLine}</p>
@@ -84,7 +84,7 @@ export default async function Home(){
             </div>
             {/* Right visual — tilted glass stack */}
             <div className="relative flex items-center justify-center lg:justify-end w-full min-w-0 z-20 px-2 sm:px-6 lg:px-0">
-              <div className="relative w-full max-w-[262px] sm:max-w-[420px]">
+              <div className="relative w-full max-w-[238px] sm:max-w-[420px]">
                 <div className="absolute inset-0 rounded-[1.8rem] glass" aria-hidden="true" style={{transform:"rotate(4deg) translate(10px,8px)"}}/>
                 <div className="relative rounded-[1.8rem] p-2 glass" style={{transform:"rotate(-2deg)"}}>
                   <div className="relative aspect-[16/9] lg:aspect-[4/3] rounded-[1.4rem] overflow-hidden">
