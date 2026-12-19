@@ -63,6 +63,13 @@ export default function FeaturedSection({ featured }: { featured: Property[] }) 
         {featured.length
           ? <div className={gridCls}>{shown.map(p => <PropertyCard key={p.id} p={p} variant={view} />)}</div>
           : <p className="text-sage mt-4">No listings are available yet — new properties are coming soon. Ask us on WhatsApp.</p>}
+        {featured.length > 0 && (
+          <div className="flex justify-center mt-6">
+            <Link href="/properties" className="btn-pill-dark" style={{ height: "42px", padding: "0 26px", fontSize: "14px" }}>
+              <span className="whitespace-nowrap">View All Properties</span><span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
