@@ -40,8 +40,8 @@ export default async function Home(){
             <div className="relative z-20 flex flex-col justify-center lg:max-w-[540px] gap-2.5 sm:gap-3 min-w-0">
               <h1 className="hero-headline flex flex-col items-start cursor-default">
                 <span className="block select-none hero-rise"><span className="headline-shine-word headline-shine-dark headline-word-1">Find your</span></span>
-                <span className="block select-none ml-[0.55em] sm:ml-[0.8em] hero-rise" style={{animationDelay:".08s",fontSize:"1.38em",lineHeight:.95}}><span className="headline-shine-word headline-shine-accent headline-word-2">dream</span></span>
-                <span className="block select-none ml-[1.55em] sm:ml-[2.15em] hero-rise" style={{animationDelay:".16s"}}><span className="headline-shine-word headline-shine-dark headline-word-3">home.</span></span>
+                <span className="block select-none ml-[0.32em] sm:ml-[0.45em] hero-rise" style={{animationDelay:".08s",fontSize:"1.22em",lineHeight:1.02,letterSpacing:"0.01em"}}><span className="headline-shine-word headline-shine-accent headline-word-2">DREAM</span></span>
+                <span className="block select-none ml-[0.95em] sm:ml-[1.35em] hero-rise" style={{animationDelay:".16s"}}><span className="headline-shine-word headline-shine-dark headline-word-3">home.</span></span>
               </h1>
               <div className="inline-flex items-center gap-2 sm:gap-3 self-start flex-wrap hero-rise" style={{transform:"rotate(-1.5deg)",animationDelay:".12s"}}>
                 <div className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-xl sm:rounded-2xl"
@@ -98,8 +98,8 @@ export default async function Home(){
             </div>
           </div>
           {/* Giant outline watermark */}
-          <div className="pointer-events-none relative z-0 mt-1 sm:-mt-2 select-none text-center sm:text-right" aria-hidden="true">
-            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(1.65rem,5vw,4rem)"}}>Apna Gharana</span>
+          <div className="pointer-events-none relative z-0 -mt-1 sm:-mt-4 -mb-[0.42em] select-none text-right" aria-hidden="true">
+            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(2.3rem,7vw,5.2rem)"}}>Apna Gharana</span>
           </div>
         </div>
       </div>
