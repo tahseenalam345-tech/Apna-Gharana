@@ -21,22 +21,27 @@ export default function Header(){
   },[]);
   const isActive = (h:string)=> h==="/" ? pathname==="/" : pathname.startsWith(h);
   return <>
-  {/* ── Top Announcement Bar — exact KoDriftDev treatment, teal colors ── */}
-  <div className="relative z-50 flex items-center justify-center w-full overflow-hidden"
+  {/* ── Top Announcement Bar — smooth marquee, KoDriftDev treatment, teal colors ── */}
+  <div className="announcement-marquee relative z-50 w-full overflow-hidden"
     style={{
       background:"linear-gradient(91deg, #0B5A4A 0%, #12836B 55%, #2FA38A 100%)",
       boxShadow:"0 0 14px 0 rgba(255,255,255,0.60) inset, 0 12px 40px 0 rgba(11,90,74,0.32)",
-      padding:"7px 30px",
     }} aria-label="Announcement">
-    <a href={`tel:+${SITE.whatsapp}`} dir="ltr" className="flex items-center gap-[9px] hover:opacity-95 transition-opacity min-w-0">
-      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" className="shrink-0" aria-hidden="true">
-        <circle cx="5" cy="5" r="3" fill="white"/>
-        <circle cx="5" cy="5" r="4" stroke="white" strokeOpacity="0.3" strokeWidth="2"/>
-      </svg>
-      <p className="truncate" style={{fontSize:"14px",fontWeight:500,letterSpacing:"-0.28px",color:"#FFFFFF",lineHeight:1.3,margin:0}}>
-        <span className="sm:hidden">Plots &amp; houses in New Metro City — <span dir="ltr" className="ltr-num">{SITE.phone}</span></span>
-        <span className="hidden sm:inline">Plots &amp; houses available in New Metro City, Kharian — Call <span dir="ltr" className="ltr-num">{SITE.phone}</span></span>
-      </p>
+    <a href={`tel:+${SITE.whatsapp}`} dir="ltr" className="announcement-marquee-track"
+      aria-label={`Plots and houses available in New Metro City, Kharian. Call ${SITE.phone}`}>
+      {[0,1].map((group)=>(
+        <span key={group} className="announcement-marquee-group" aria-hidden={group===1 || undefined}>
+          {[0,1].map((item)=>(
+            <span key={item} className="announcement-marquee-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" className="shrink-0" aria-hidden="true">
+                <circle cx="5" cy="5" r="3" fill="white"/>
+                <circle cx="5" cy="5" r="4" stroke="white" strokeOpacity="0.3" strokeWidth="2"/>
+              </svg>
+              <span>Plots &amp; houses available in New Metro City, Kharian — Call <span dir="ltr" className="ltr-num">{SITE.phone}</span></span>
+            </span>
+          ))}
+        </span>
+      ))}
     </a>
   </div>
 
