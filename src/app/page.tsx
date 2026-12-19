@@ -7,25 +7,102 @@ export default async function Home(){
   const featured = all.filter(p=>p.featured).slice(0,6);
   const latest = all.slice(0,6);
   return <div>
-    <section className="bg-hero"><div className="mx-auto max-w-6xl px-4 pt-6 pb-8">
-      <div className="glass rounded-[2rem] p-5 sm:p-8 max-w-full grid sm:grid-cols-2 gap-5 items-center">
-        <div className="min-w-0 max-w-full">
-          <p className="inline-block text-[11px] tracking-[0.2em] uppercase text-bronze badge-glass rounded-full px-3 py-1">{SITE.tagline}</p>
-          <h1 className="font-serif text-[26px] sm:text-4xl leading-snug break-words text-teal-dark mt-3">Your dream home in <span className="gold-text">Kharian &amp; Sarai Alamgir</span></h1>
-          <p className="text-sm text-teal-dark/75 mt-2">Verified houses, plots &amp; commercial property in New Metro City and Grand City.</p>
-          <p className="text-bronze mt-1 break-words" lang="ur" dir="rtl">{SITE.urduLine}</p>
-          <form action="/properties" className="mt-4 flex max-w-full input-glass rounded-full p-1">
-            <input name="q" placeholder="Search area, e.g. New Metro City" aria-label="Search properties" className="flex-1 min-w-0 bg-transparent px-3 text-sm outline-none"/>
-            <button className="shrink-0 btn-liquid text-sm px-5 py-2 rounded-full font-semibold">Search</button>
-          </form>
-          <div className="flex gap-1.5 mt-3 overflow-x-auto no-scrollbar max-w-full">
-            {PILLS.map(([l,h])=><Link key={l} href={h} className="shrink-0 text-xs px-3 py-1.5 rounded-full pill-glass">{l}</Link>)}
+    <section className="relative overflow-hidden overflow-x-clip" aria-label="Apna Gharana — Find your dream home">
+      {/* Ambient glow — KoDriftDev bottom-right radiance, teal/bronze */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div style={{position:"absolute",bottom:"-100px",right:"-70px",width:"820px",height:"640px",borderRadius:"50%",
+          background:"radial-gradient(ellipse at 65% 65%, rgba(47,163,138,.55) 0%, rgba(20,82,74,.42) 32%, rgba(13,59,52,.26) 58%, rgba(176,125,60,.14) 78%, transparent 100%)",filter:"blur(95px)"}}/>
+        <div style={{position:"absolute",bottom:"-60px",left:"22%",width:"560px",height:"360px",borderRadius:"50%",
+          background:"radial-gradient(circle, rgba(201,154,75,.30) 0%, rgba(176,125,60,.20) 45%, rgba(138,95,36,.10) 78%, transparent 100%)",filter:"blur(110px)"}}/>
+      </div>
+      <div className="relative mx-auto w-full px-2.5 sm:px-5" style={{maxWidth:"1360px"}}>
+        <div className="relative mx-0 sm:mx-4 md:mx-6 lg:mx-8 rounded-2xl sm:rounded-2xl overflow-hidden"
+          style={{border:"none",background:"linear-gradient(150deg, rgba(255,253,248,.68) 0%, rgba(250,246,238,.42) 50%, rgba(233,239,230,.28) 100%)",
+            boxShadow:"0 24px 60px -12px rgba(13,59,52,.12), inset 0 1px 1px rgba(255,255,255,.95)",
+            backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",
+            paddingTop:"clamp(54px,7vw,72px)",paddingBottom:"clamp(56px,6vw,84px)",
+            paddingLeft:"clamp(1.1rem,4vw,2.5rem)",paddingRight:"clamp(1.1rem,4vw,2.5rem)"}}>
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true"
+            style={{backgroundImage:"radial-gradient(rgba(127,140,128,.38) 1.1px, transparent 1.1px)",backgroundSize:"22px 22px"}}/>
+          <div className="pointer-events-none absolute -bottom-28 -right-20 rounded-full" aria-hidden="true"
+            style={{width:"720px",height:"560px",background:"radial-gradient(circle at center, rgba(47,163,138,.48) 0%, rgba(20,82,74,.34) 32%, rgba(13,59,52,.20) 60%, rgba(176,125,60,.12) 80%, transparent 100%)",filter:"blur(75px)"}}/>
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-40" aria-hidden="true"
+            style={{background:"linear-gradient(to top, rgba(20,82,74,.12) 0%, rgba(201,154,75,.06) 45%, transparent 100%)"}}/>
+          {/* Welcome line — KoDriftDev particle typography slot */}
+          <div className="absolute top-3 sm:top-5 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-[680px] text-center">
+            <span className="inline-block px-4 py-1 rounded-full text-[11px] sm:text-[13px] font-extrabold tracking-[0.14em] uppercase"
+              style={{fontFamily:"var(--font-manrope),sans-serif",
+                background:"radial-gradient(ellipse 80% 100% at center, rgba(253,249,239,.97) 0%, rgba(253,249,239,.9) 55%, transparent 100%)"}}>
+              <span className="gold-text">Hi, welcome to Apna Gharana</span>
+            </span>
+          </div>
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[54%_46%] gap-7 lg:gap-4 items-center">
+            <div className="relative z-20 flex flex-col justify-center lg:max-w-[540px] gap-4 sm:gap-5 min-w-0">
+              <h1 className="hero-headline flex flex-col items-start cursor-default">
+                <span className="block select-none hero-rise"><span className="headline-shine-word headline-shine-dark headline-word-1">Find</span></span>
+                <span className="block select-none ml-[0.85em] sm:ml-[1.15em] hero-rise" style={{animationDelay:".08s"}}><span className="headline-shine-word headline-shine-accent headline-word-2">your dream</span></span>
+                <span className="block select-none ml-[1.7em] sm:ml-[2.3em] hero-rise" style={{animationDelay:".16s"}}><span className="headline-shine-word headline-shine-dark headline-word-3">home.</span></span>
+              </h1>
+              <div className="inline-flex items-center gap-2 sm:gap-3 self-start flex-wrap hero-rise" style={{transform:"rotate(-1.5deg)",animationDelay:".12s"}}>
+                <div className="px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl"
+                  style={{background:"rgba(255,253,248,.85)",backdropFilter:"blur(20px) saturate(130%)",WebkitBackdropFilter:"blur(20px) saturate(130%)",
+                    border:"1.5px solid rgba(20,82,74,.42)",boxShadow:"inset 0 1px 1px rgba(255,255,255,.95), 0 8px 30px rgba(20,82,74,.16)"}}>
+                  <span className="font-extrabold text-[13px] sm:text-base md:text-lg"
+                    style={{fontFamily:"var(--font-manrope),sans-serif",letterSpacing:"-0.038em",lineHeight:1.05,
+                      background:"linear-gradient(135deg,#0d3b34 0%,#14524a 45%,#b07d3c 100%)",
+                      WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text"}}>
+                    Houses. Plots. Commercial.
+                  </span>
+                </div>
+                <div className="hidden sm:inline-flex items-center"
+                  style={{padding:"6px 14px",borderRadius:"9999px",
+                    background:"linear-gradient(135deg,#0d3b34 0%,#14524a 55%,#b07d3c 130%)",
+                    boxShadow:"0 4px 16px rgba(20,82,74,.32)",border:"1px solid rgba(255,255,255,.45)",
+                    transform:"rotate(2deg) translateY(3px)"}}>
+                  <span className="text-[12px] font-bold text-white tracking-wide">Real Estate &amp; Builders</span>
+                </div>
+              </div>
+              <p className="hero-rise" style={{fontSize:"clamp(14px,1.4vw,17px)",lineHeight:1.55,color:"rgba(18,33,29,.68)",maxWidth:"430px",animationDelay:".18s"}}>
+                Verified houses, plots &amp; commercial property in New Metro City, Grand City, Kharian and Sarai Alamgir.
+              </p>
+              <p className="text-bronze -mt-2 break-words" lang="ur" dir="rtl" style={{maxWidth:"430px"}}>{SITE.urduLine}</p>
+              <div className="flex flex-row items-center justify-center sm:justify-start gap-2.5 sm:gap-3.5 pt-1 w-full hero-rise" style={{animationDelay:".24s"}}>
+                <a href={wa("Hello, I would like to book a property visit.")} target="_blank" rel="noopener"
+                  className="btn-pill-dark flex-1 sm:flex-initial text-xs sm:text-sm shrink-0">
+                  <span className="truncate">Book a Visit</span><span className="btn-arrow" aria-hidden="true">→</span>
+                </a>
+                <Link href="/properties" className="btn-pill-white flex-1 sm:flex-initial text-xs sm:text-sm shrink-0">
+                  <span className="truncate">View Properties</span><span className="btn-arrow" aria-hidden="true">→</span>
+                </Link>
+              </div>
+              <form action="/properties" className="flex max-w-full input-glass rounded-full p-1 hero-rise" style={{animationDelay:".3s"}}>
+                <input name="q" placeholder="Search area, e.g. New Metro City" aria-label="Search properties" className="flex-1 min-w-0 bg-transparent px-3 text-sm outline-none"/>
+                <button className="shrink-0 btn-liquid text-sm px-5 py-2 rounded-full font-semibold">Search</button>
+              </form>
+              <div className="flex gap-1.5 overflow-x-auto no-scrollbar max-w-full hero-rise" style={{animationDelay:".36s"}}>
+                {PILLS.map(([l,h])=><Link key={l} href={h} className="shrink-0 text-xs px-3 py-1.5 rounded-full pill-glass">{l}</Link>)}
+              </div>
+            </div>
+            {/* Right visual — tilted glass stack */}
+            <div className="relative flex items-center justify-center lg:justify-end w-full min-w-0 z-20 px-2 sm:px-6 lg:px-0">
+              <div className="relative w-full max-w-[520px]">
+                <div className="absolute inset-0 rounded-[1.8rem] glass" aria-hidden="true" style={{transform:"rotate(4deg) translate(10px,8px)"}}/>
+                <div className="relative rounded-[1.8rem] p-2 glass" style={{transform:"rotate(-2deg)"}}>
+                  <div className="relative aspect-[4/3] rounded-[1.4rem] overflow-hidden">
+                    <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=75" alt="Modern house for sale in New Metro City, Kharian" fill priority sizes="(max-width:640px) 92vw, 520px" className="object-cover"/>
+                  </div>
+                  <div className="absolute left-4 bottom-4 badge-liquid text-[11px] font-bold px-3 py-1.5 rounded-full">✓ Verified Listings</div>
+                  <div className="absolute right-4 top-4 badge-glass text-[11px] font-bold px-3 py-1.5 rounded-full">New Metro City</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/* Giant outline watermark */}
+          <div className="pointer-events-none absolute bottom-1 sm:-bottom-3 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 select-none overflow-hidden text-center w-full sm:w-auto" aria-hidden="true">
+            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(2.4rem,10.5vw,11rem)"}}>Apna Gharana</span>
           </div>
         </div>
-        <div className="relative aspect-[4/3] rounded-t-[6rem] rounded-b-3xl overflow-hidden glass">
-          <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=75" alt="Modern house for sale in New Metro City, Kharian" fill priority sizes="(max-width:640px) 100vw, 50vw" className="object-cover"/>
-        </div>
-      </div></div>
+      </div>
     </section>
     <section className="bg-band-ivory" aria-labelledby="featured"><div className="mx-auto max-w-6xl px-4 py-8">
       <div className="flex items-end justify-between"><h2 id="featured" className="font-serif text-2xl text-teal-dark">Featured Properties</h2>
