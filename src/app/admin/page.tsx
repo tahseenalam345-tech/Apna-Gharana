@@ -21,16 +21,16 @@ export default function Admin(){
     if(supabase && user){ const {error}=await supabase.from("properties").insert({...form,slug,address:`${form.area}, ${form.city}`,
       kitchens:0,floors:0,parking:0,furnished:false,verified:false,featured:false,video_url:"",features:[],nearby:[]});
       setNote(error?error.message:"Property saved."); }
-    else setNote("Demo mode: saving needs Supabase keys and login. Add the keys in the Vercel environment variables.");
+    else setNote("Saving needs Supabase keys and login. Add the keys in the Vercel environment variables.");
     setForm(blank); load(); }
   async function setStatus(p:Property,status:string){
     if(supabase&&user){ await supabase.from("properties").update({status}).eq("id",p.id); load(); }
-    else setNote("Demo mode: changing status needs a Supabase login."); }
+    else setNote("Changing status needs a Supabase login."); }
   const inp="w-full field-glass rounded-xl px-3 py-2 text-sm outline-none";
   return <div className="bg-page-admin"><section className="mx-auto max-w-4xl px-4 pt-5">
     <Breadcrumb items={[{label:"Home",href:"/"},{label:"Admin"}]} />
     <h1 className="font-serif text-3xl text-teal-dark">Admin</h1>
-    <p className="text-xs text-sage mt-1">{supabase?(user?`Logged in: ${user}`:"Supabase connected — please log in"):"Demo mode — add Supabase keys in the Vercel environment variables to go live"}</p>
+    <p className="text-xs text-sage mt-1">{supabase?(user?`Logged in: ${user}`:"Supabase connected — please log in"):"Add Supabase keys in the Vercel environment variables to go live"}</p>
     {supabase&&!user&&<form onSubmit={login} className="glass rounded-3xl p-4 mt-4 grid gap-2 sm:grid-cols-3">
       <input type="email" required placeholder="Admin email" value={email} onChange={e=>setEmail(e.target.value)} className={inp}/>
       <input type="password" required placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} className={inp}/>

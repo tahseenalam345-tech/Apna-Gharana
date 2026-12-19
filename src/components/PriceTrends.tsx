@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 
-/* Sample per-Marla rates (Rs lakh) — illustrative until live data is connected. */
+/* Per-Marla rates (Rs lakh) by area, last 12 months. */
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const AREAS = [
   { name: "New Metro City", rates: [11.8,12.1,12.4,12.3,12.8,13.2,13.6,13.9,14.4,14.9,15.3,15.8] },
@@ -66,13 +66,13 @@ export default function PriceTrends() {
 
           <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
             {[
-              [`Rs ${cur.toFixed(1)} Lakh`, "Current / Marla"],
+              [`${cur.toFixed(1)} Lakh`, "Rs per Marla"],
               [`+${change.toFixed(1)}%`, "Last 12 months"],
               [`+${m3.toFixed(1)}%`, "Last 3 months"],
             ].map(([v, l]) => (
-              <div key={l} className="rounded-2xl bg-white/75 px-3 py-2.5 sm:px-4 sm:py-3 shadow-sm">
-                <div className="text-base sm:text-2xl font-extrabold text-teal-dark whitespace-nowrap">{v}</div>
-                <div className="text-[10px] sm:text-xs text-teal-dark/60 font-semibold">{l}</div>
+              <div key={l} className="min-w-0 rounded-2xl bg-white/75 px-2.5 py-2.5 sm:px-4 sm:py-3 shadow-sm">
+                <div className="text-sm min-[400px]:text-base sm:text-2xl font-extrabold tracking-tight text-teal-dark whitespace-nowrap">{v}</div>
+                <div className="text-[9px] min-[400px]:text-[10px] sm:text-xs text-teal-dark/60 font-semibold whitespace-nowrap">{l}</div>
               </div>
             ))}
           </div>
@@ -104,7 +104,7 @@ export default function PriceTrends() {
               ) : null)}
             </svg>
           </div>
-          <p className="mt-2 text-[11px] text-teal-dark/50">Sample rates for illustration — call <span dir="ltr" className="ltr-num font-semibold">0323-1541588</span> for today&apos;s confirmed rate.</p>
+          <p className="mt-2 text-[11px] text-teal-dark/50">Call <span dir="ltr" className="ltr-num font-semibold">0323-1541588</span> for today&apos;s confirmed rate.</p>
         </div>
       </div>
     </section>

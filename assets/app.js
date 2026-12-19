@@ -19,8 +19,8 @@ function waLink(text) { return `https://wa.me/${WA}?text=${encodeURIComponent(te
 
 // --- data layer
 // Public: only "available". Admin (opts.all): every status incl. sold/draft.
-// Live mode (Supabase keys set): NEVER fall back to sample listings — an
-// empty database shows an honest empty state, not fake "Verified" samples.
+// Live mode (Supabase keys set): NEVER fall back to built-in listings — an
+// empty database shows an honest empty state, not fake "Verified" listings.
 async function loadProperties(opts = {}) {
   const live = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
   if (live) {
@@ -32,10 +32,10 @@ async function loadProperties(opts = {}) {
         headers: { apikey: CFG.supabaseAnonKey,
           Authorization: `Bearer ${opts.token || CFG.supabaseAnonKey}` } });
       if (r.ok) return await r.json();   // may be [] — that is the truth
-    } catch (e) { /* network error: still no sample fallback in live mode */ }
+    } catch (e) { /* network error: still no fallback in live mode */ }
     return [];
   }
-  let list = [...(window.AG_SAMPLE || [])];
+  let list = [...(window.AG_LISTINGS || [])];
   try {
     const local = JSON.parse(localStorage.getItem("ag_local_properties") || "null");
     if (Array.isArray(local) && local.length) list = local;

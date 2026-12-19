@@ -1,8 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { SAMPLE, type Property } from "./data";
+import { LISTINGS, type Property } from "./data";
 
-// Keys come from Vercel env vars. While absent the site runs on sample data;
-// once connected, an empty database shows an honest empty state (no samples).
+// Keys come from Vercel env vars. While absent the site runs on built-in listings;
+// once connected, an empty database shows an honest empty state.
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 export const supabase: SupabaseClient | null = url && anon ? createClient(url, anon) : null;
@@ -12,7 +12,7 @@ export const cloudinary = {
 };
 
 export async function getProperties(allStatuses = false): Promise<Property[]> {
-  if (!supabase) return allStatuses ? SAMPLE : SAMPLE.filter((p) => p.status === "available");
+  if (!supabase) return allStatuses ? LISTINGS : LISTINGS.filter((p) => p.status === "available");
   let q = supabase.from("properties").select("*").order("created_at", { ascending: false });
   if (!allStatuses) q = q.eq("status", "available");
   const { data, error } = await q;

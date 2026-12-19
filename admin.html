@@ -80,7 +80,7 @@ let LIST = [], token = sessionStorage.getItem("ag_admin_token") || "";
 
 $("mode-notice").innerHTML = hasSupabase
   ? "🟢 <b>Live mode:</b> Supabase connected — changes save to the database." + (hasCloudinary ? " Cloudinary uploads ready." : " Cloudinary keys pending — photo URLs paste karen.")
-  : "🟡 <b>Demo mode:</b> Supabase/Cloudinary keys abhi add nahi huin (assets/config.js). Listings is browser mein save hongi aur site par isi device par nazar ayengi. Keys milte hi live ho jayega.";
+  : "🟡 <b>Setup pending:</b> Supabase/Cloudinary keys abhi add nahi huin (assets/config.js). Listings is browser mein save hongi aur site par isi device par nazar ayengi. Keys milte hi live ho jayega.";
 $("upload-hint").textContent = hasCloudinary
   ? "Photos/videos seedha Cloudinary par upload hongi."
   : "Cloudinary configure honay par yahan se upload hoga. Abhi photo URLs neeche paste karen.";

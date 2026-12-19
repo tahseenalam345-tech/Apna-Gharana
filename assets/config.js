@@ -1,5 +1,5 @@
 // Apna Gharana — service configuration.
-// Fill these when keys are provided. While empty, the site runs on sample
+// Fill these when keys are provided. While empty, the site runs on built-in
 // data (assets/data.js) and admin saves locally in the browser.
 // NEVER put a Supabase service_role key or Cloudinary API secret here —
 // only the anon/publishable key and an unsigned upload preset.
