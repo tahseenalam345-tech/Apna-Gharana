@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@theme {
+  --color-ivory: #faf6ee; --color-cream: #fffdf8; --color-teal: #14524a;
+  --color-teal-dark: #0d3b34; --color-sage: #7fa89b; --color-bronze: #b07d3c;
+  --font-serif: var(--font-marcellus), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+body { background: var(--color-ivory); color: #21302c; font-family: var(--font-sans); }
+.dotgrid { background-image: radial-gradient(#d9cdb2 1px, transparent 1px); background-size: 22px 22px; }
+.clay { box-shadow: 0 10px 28px -12px rgba(20,82,74,.28), inset 0 1px 0 #fff; }
+.gold-text { background: linear-gradient(92deg,#8a5f24,#c99a4b 55%,#8a5f24); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.no-scrollbar::-webkit-scrollbar{display:none} .no-scrollbar{scrollbar-width:none}
