@@ -13,11 +13,11 @@ export default function PropertiesClient({ items }: { items: Property[] }) {
     (!q||`${p.title} ${p.area} ${p.city} ${p.type}`.toLowerCase().includes(q.toLowerCase())));
     if(sort==="low")r=[...r].sort((a,b)=>a.price-b.price); if(sort==="high")r=[...r].sort((a,b)=>b.price-a.price);
     return r; },[items,q,purpose,type,size,sort]);
-  const pill=(active:boolean)=>`shrink-0 text-xs px-3 py-1.5 rounded-full border ${active?"bg-teal text-white border-teal":"bg-cream text-teal-dark border-[#e7dcc4]"}`;
+  const pill=(active:boolean)=>`shrink-0 text-xs px-3 py-1.5 rounded-full pill-glass ${active?"pill-active font-semibold":""}`;
   return <div>
-    <div className="flex bg-cream border border-[#e7dcc4] rounded-full p-1 clay">
+    <div className="flex input-glass rounded-full p-1">
       <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search area, city, type…" aria-label="Search properties" className="flex-1 min-w-0 bg-transparent px-3 text-sm outline-none"/>
-      <select value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort" className="text-xs bg-ivory rounded-full px-2 py-2 outline-none">
+      <select value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort" className="text-xs field-glass rounded-full px-2 py-2 outline-none">
         <option value="new">Newest</option><option value="low">Price ↑</option><option value="high">Price ↓</option></select>
     </div>
     <div className="flex gap-1.5 mt-3 overflow-x-auto no-scrollbar max-w-full" role="group" aria-label="Filters">
@@ -29,6 +29,6 @@ export default function PropertiesClient({ items }: { items: Property[] }) {
     <p className="text-xs text-sage mt-3">{filtered.length} properties</p>
     {filtered.length
       ? <div className={view==="grid"?"grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-3":"grid grid-cols-1 gap-4 max-w-xl mt-3"}>{filtered.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
-      : <p className="text-sage mt-6">Is filter par koi property nahi mili. Filter change karke dekhen ya WhatsApp par poochhen.</p>}
+      : <p className="text-sage mt-6">No properties match this filter. Try changing the filter or ask us on WhatsApp.</p>}
   </div>;
 }

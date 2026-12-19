@@ -14,7 +14,7 @@ export default function Breadcrumb({ items, backHref = "/" }: { items: Crumb[]; 
   return (
     <div className="flex items-center gap-2 mb-4 min-w-0">
       <button onClick={goBack} aria-label="Back to previous page"
-        className="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-cream clay border border-[#e7dcc4] text-teal-dark active:scale-95 transition">
+        className="shrink-0 w-8 h-8 grid place-items-center rounded-full btn-glass text-teal-dark active:scale-95 transition">
         <ArrowLeft size={16} />
       </button>
       <nav aria-label="Breadcrumb" className="min-w-0">

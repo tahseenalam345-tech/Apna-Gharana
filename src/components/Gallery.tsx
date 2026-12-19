@@ -3,7 +3,7 @@ import Image from "next/image"; import { useState } from "react";
 export default function Gallery({ images, title, video }: { images: string[]; title: string; video: string }) {
   const [i,setI]=useState(0);
   return <div>
-    <div className="relative aspect-[16/10] rounded-3xl overflow-hidden clay">
+    <div className="relative aspect-[16/10] rounded-3xl overflow-hidden glass">
       <Image src={images[i]} alt={`${title} — photo ${i+1}`} fill priority sizes="(max-width:768px) 100vw, 66vw" className="object-cover"/>
     </div>
     <div className="flex gap-2 mt-2 overflow-x-auto no-scrollbar max-w-full">
