@@ -29,7 +29,7 @@ export default async function Home(){
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-56" aria-hidden="true"
             style={{background:"linear-gradient(to top, rgba(18,131,107,.55) 0%, rgba(47,163,138,.38) 38%, rgba(201,154,75,.14) 68%, transparent 100%)"}}/>
           {/* Welcome line — KoDriftDev particle typography slot */}
-          <div className="absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-[680px] text-center">
+          <div className="absolute top-2 sm:top-3 left-[clamp(1.1rem,4vw,2.5rem)] z-30 text-left">
             <span className="inline-block px-4 py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-[0.14em] uppercase"
               style={{fontFamily:"var(--font-manrope),sans-serif",
                 background:"radial-gradient(ellipse 80% 100% at center, rgba(253,249,239,.97) 0%, rgba(253,249,239,.9) 55%, transparent 100%)"}}>
@@ -40,8 +40,7 @@ export default async function Home(){
             <div className="relative z-20 flex flex-col justify-center lg:max-w-[540px] gap-2.5 sm:gap-3 min-w-0">
               <h1 className="hero-headline flex flex-col items-start cursor-default">
                 <span className="block select-none hero-rise"><span className="headline-shine-word headline-shine-dark headline-word-1">Find your</span></span>
-                <span className="block select-none ml-[0.32em] sm:ml-[0.45em] hero-rise" style={{animationDelay:".08s",fontSize:"1.22em",lineHeight:1.02,letterSpacing:"0.01em"}}><span className="headline-shine-word headline-shine-accent headline-word-2">DREAM</span></span>
-                <span className="block select-none ml-[0.95em] sm:ml-[1.35em] hero-rise" style={{animationDelay:".16s"}}><span className="headline-shine-word headline-shine-dark headline-word-3">home.</span></span>
+                <span className="block select-none ml-[0.32em] sm:ml-[0.45em] hero-rise whitespace-nowrap" style={{animationDelay:".08s",lineHeight:1.02}}><span className="headline-shine-word headline-shine-accent headline-word-2" style={{fontSize:"1.22em",letterSpacing:"0.01em"}}>DREAM</span>{" "}<span className="headline-shine-word headline-shine-dark headline-word-3">home.</span></span>
               </h1>
               <div className="inline-flex items-center gap-2 sm:gap-3 self-start flex-wrap hero-rise" style={{transform:"rotate(-1.5deg)",animationDelay:".12s"}}>
                 <div className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-xl sm:rounded-2xl"
