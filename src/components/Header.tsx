@@ -3,46 +3,108 @@ import Link from "next/link"; import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Phone } from "lucide-react"; import { SITE, wa } from "@/lib/site";
+import { X, Phone } from "lucide-react"; import { SITE, wa } from "@/lib/site";
 const NAV = [["Home","/"],["Properties","/properties"],["Services","/services"],["About","/about"],["Contact","/contact"]];
 export default function Header(){
   const [open,setOpen]=useState(false);
+  const [isScrolled,setIsScrolled]=useState(false);
   const pathname = usePathname();
   useEffect(()=>{
     document.body.style.overflow = open ? "hidden" : "";
     return ()=>{ document.body.style.overflow = ""; };
   },[open]);
+  useEffect(()=>{
+    const onScroll=()=>setIsScrolled(window.scrollY>24);
+    onScroll();
+    window.addEventListener("scroll",onScroll,{passive:true});
+    return ()=>window.removeEventListener("scroll",onScroll);
+  },[]);
   const isActive = (h:string)=> h==="/" ? pathname==="/" : pathname.startsWith(h);
   return <>
-  {/* Announcement strip — KoDriftDev style thin top line */}
-  <a href={`tel:+${SITE.whatsapp}`} dir="ltr"
-    className="block bg-gradient-to-r from-teal-dark via-teal to-bronze text-white text-center text-[11px] sm:text-xs font-medium leading-none py-2 px-2 whitespace-nowrap overflow-hidden text-ellipsis">
-    <span className="inline-block w-1.5 h-1.5 rounded-full bg-white/90 align-middle mr-1.5 animate-pulse"/>
-    <span className="sm:hidden">🏠 New Metro City plots &amp; houses — <span dir="ltr" className="ltr-num font-semibold">{SITE.phone}</span></span>
-    <span className="hidden sm:inline">🏠 Plots &amp; houses available in New Metro City, Kharian — Call <span dir="ltr" className="ltr-num font-semibold">{SITE.phone}</span></span>
-  </a>
-  <header className="sticky top-0 z-40 glass-header">
-    <div className="mx-auto max-w-6xl px-3 sm:px-4 h-14 md:h-16 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
-      <Link href="/" className="flex items-center gap-2 min-w-0 justify-self-start" aria-label="Apna Gharana home">
-        <Image src={SITE.logo} alt="Apna Gharana logo" width={40} height={40} className="rounded-full object-cover shrink-0 w-9 h-9 md:w-10 md:h-10" priority/>
-        <span className="leading-tight min-w-0"><span className="block font-serif text-base sm:text-lg text-teal-dark truncate">Apna Gharana</span>
-        <span className="hidden min-[420px]:block text-[10px] tracking-[0.18em] text-bronze uppercase truncate">Real Estate &amp; Builders</span></span>
-      </Link>
-      {/* Center pill nav — desktop */}
-      <nav className="hidden md:flex items-center gap-0.5 justify-self-center glass-nav rounded-full p-1" aria-label="Main">
-        {NAV.map(([l,h])=><Link key={h} href={h} aria-current={isActive(h)?"page":undefined}
-          className={`px-3.5 lg:px-4 py-1.5 rounded-full text-sm transition ${isActive(h)?"pill-active font-semibold":"text-teal-dark/80 hover:bg-white/60 hover:text-teal-dark"}`}>{l}</Link>)}
-      </nav>
-      <div className="flex items-center gap-1.5 sm:gap-2 justify-self-end">
-        <a href={wa("Hello, I would like to book a property visit.")}
-          target="_blank" rel="noopener noreferrer"
-          className="shrink-0 btn-liquid rounded-full px-3 py-1.5 text-[11px] sm:px-4 sm:py-2 sm:text-sm md:px-5 md:py-2.5 font-semibold whitespace-nowrap">
-          Book a Visit
-        </a>
-        <button onClick={()=>setOpen(true)} className="md:hidden p-1.5 text-teal-dark shrink-0" aria-label="Open menu" aria-expanded={open}><Menu size={22}/></button>
+  {/* ── Top Announcement Bar — exact KoDriftDev treatment, teal colors ── */}
+  <div className="relative z-50 flex items-center justify-center w-full overflow-hidden"
+    style={{
+      background:"linear-gradient(91deg, #0B5A4A 0%, #12836B 55%, #2FA38A 100%)",
+      boxShadow:"0 0 14px 0 rgba(255,255,255,0.60) inset, 0 12px 40px 0 rgba(11,90,74,0.32)",
+      padding:"7px 30px",
+    }} aria-label="Announcement">
+    <a href={`tel:+${SITE.whatsapp}`} dir="ltr" className="flex items-center gap-[9px] hover:opacity-95 transition-opacity min-w-0">
+      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" className="shrink-0" aria-hidden="true">
+        <circle cx="5" cy="5" r="3" fill="white"/>
+        <circle cx="5" cy="5" r="4" stroke="white" strokeOpacity="0.3" strokeWidth="2"/>
+      </svg>
+      <p className="truncate" style={{fontSize:"14px",fontWeight:500,letterSpacing:"-0.28px",color:"#FFFFFF",lineHeight:1.3,margin:0}}>
+        <span className="sm:hidden">Plots &amp; houses in New Metro City — <span dir="ltr" className="ltr-num">{SITE.phone}</span></span>
+        <span className="hidden sm:inline">Plots &amp; houses available in New Metro City, Kharian — Call <span dir="ltr" className="ltr-num">{SITE.phone}</span></span>
+      </p>
+    </a>
+  </div>
+
+  {/* ── Main Header — transparent floating, no border (KoDriftDev exact) ── */}
+  <header className="sticky top-0 z-40 w-full overflow-hidden max-w-full" style={{background:"transparent",border:"none"}}>
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="absolute -top-10 left-1/2 -translate-x-1/2 rounded-full"
+        style={{width:"620px",height:"120px",
+          background:"radial-gradient(ellipse at center, rgba(47,163,138,0.28) 0%, rgba(18,131,107,0.15) 50%, transparent 80%)",
+          filter:"blur(45px)"}}/>
+    </div>
+    <div className="relative mx-auto w-full px-2.5 sm:px-4 md:px-5" style={{maxWidth:"1360px",border:"none"}}>
+      <div className={`relative mx-0 sm:mx-4 md:mx-6 lg:mx-8 transition-all duration-[220ms] ${isScrolled?"backdrop-blur-md shadow-xs":""}`}
+        style={{height:"74px",
+          background:isScrolled?"rgba(250,246,238,0.90)":"transparent",
+          border:"none",borderLeft:"none",borderRight:"none",borderTop:"none",
+          borderBottom:isScrolled?"1px solid rgba(13,59,52,0.08)":"none",
+          paddingInline:"clamp(0.35rem, 2vw, 2rem)"}}>
+        <div className="flex items-center justify-between h-full w-full">
+          <div className="flex items-center justify-start shrink-0 min-w-0">
+            <Link href="/" className="flex items-center gap-2 sm:gap-2.5 rounded-md group min-w-0" aria-label="Apna Gharana — Homepage">
+              <span className="relative flex h-[34px] w-[34px] items-center justify-center rounded-full overflow-hidden shrink-0 transition-transform duration-200 group-hover:scale-105"
+                style={{boxShadow:"0 2px 8px rgba(13,59,52,0.25), 0 0 14px rgba(47,163,138,0.22)"}}>
+                <Image src={SITE.logo} alt="Apna Gharana logo" width={34} height={34} className="object-cover w-full h-full" priority/>
+              </span>
+              <span className="font-bold tracking-tight text-[1.05rem] sm:text-[1.15rem] truncate" style={{color:"#0d3b34",letterSpacing:"-0.02em"}}>
+                Apna <span style={{color:"#b07d3c"}}>Gharana</span>
+              </span>
+            </Link>
+          </div>
+
+          {/* Center: floating pure-white nav pill — KoDriftDev exact */}
+          <nav className="hidden md:flex items-center gap-0.5 rounded-full mx-auto"
+            style={{padding:"5px 8px",borderRadius:"9999px",background:"#FFFFFF",
+              border:"1px solid rgba(255,255,255,0.95)",
+              boxShadow:"0 4px 20px -2px rgba(16,40,39,0.08), 0 2px 6px -1px rgba(16,40,39,0.04)"}}
+            aria-label="Main navigation">
+            {NAV.map(([l,h])=>{ const active=isActive(h); return (
+              <Link key={h} href={h} aria-current={active?"page":undefined}
+                className={`text-[13.5px] font-semibold rounded-full transition-all duration-[170ms] ${active?"font-bold":"text-[#35403E] hover:bg-black/[0.035]"}`}
+                style={{padding:"8px 16px",letterSpacing:"-0.01em",color:active?"#0d3b34":undefined,
+                  ...(active?{background:"rgba(16,40,39,0.055)"}:{})}}>{l}</Link>);})}
+          </nav>
+
+          <div className="flex items-center justify-end gap-2 sm:gap-3 ml-auto shrink-0">
+            <div className="hidden md:flex items-center shrink-0">
+              <a href={wa("Hello, I would like to book a property visit.")} target="_blank" rel="noopener noreferrer"
+                className="btn-pill-dark inline-flex items-center shrink-0" aria-label="Book a Visit">Book a Visit</a>
+            </div>
+            <a href={wa("Hello, I would like to book a property visit.")} target="_blank" rel="noopener noreferrer"
+              className="md:hidden inline-flex items-center justify-center px-3 py-1.5 rounded-full text-[11.5px] font-bold text-white active:scale-95 transition-all shrink-0 whitespace-nowrap"
+              style={{background:"linear-gradient(to right,#0B5A4A,#12836B)",boxShadow:"0 2px 10px rgba(18,131,107,0.35)"}}
+              aria-label="Book a Visit">Book a Visit</a>
+            <button type="button" onClick={()=>setOpen(true)} aria-label="Open navigation menu" aria-expanded={open}
+              className="md:hidden group relative inline-flex items-center justify-center w-10 h-10 rounded-full cursor-pointer shrink-0 transition-all duration-200 hover:scale-105 active:scale-95"
+              style={{background:"#FFFFFF",boxShadow:"0 2px 10px rgba(18,131,107,0.12)",color:"#0d3b34"}}>
+              <span className="flex flex-col items-end justify-center gap-1 w-[18px] h-[16px]">
+                <span className="w-full h-[2px] rounded-full bg-[#0d3b34] transition-all duration-200 group-hover:w-[13px]"/>
+                <span className="w-[13px] h-[2px] rounded-full bg-[#12836B] transition-all duration-200 group-hover:w-full"/>
+                <span className="w-[16px] h-[2px] rounded-full bg-[#0d3b34] transition-all duration-200 group-hover:w-[10px]"/>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
+
   <AnimatePresence>
     {open && (
       <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
@@ -52,7 +114,7 @@ export default function Header(){
         <motion.aside
           initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}}
           transition={{type:"tween",duration:0.28,ease:[0.32,0.72,0,1]}}
-          className="absolute right-0 top-0 h-full w-1/2 min-w-[190px] glass border-l flex flex-col px-4 py-4">
+          className="absolute right-0 top-0 h-full w-1/2 min-w-[190px] glass flex flex-col px-4 py-4" style={{border:"none"}}>
           <div className="flex items-start justify-between gap-2">
             <span className="flex flex-col items-start gap-1.5 min-w-0">
               <Image src={SITE.logo} alt="Apna Gharana logo" width={44} height={44} className="rounded-full object-cover"/>
@@ -60,7 +122,8 @@ export default function Header(){
               <span lang="ur" dir="rtl" className="text-sm text-bronze">{SITE.urdu}</span>
             </span>
             <button onClick={()=>setOpen(false)} aria-label="Close menu"
-              className="shrink-0 w-8 h-8 grid place-items-center rounded-full btn-glass text-teal-dark">
+              className="shrink-0 w-8 h-8 grid place-items-center rounded-full bg-white text-teal-dark"
+              style={{boxShadow:"0 2px 10px rgba(18,131,107,0.12)"}}>
               <X size={17}/>
             </button>
           </div>
@@ -68,15 +131,14 @@ export default function Header(){
             {NAV.map(([l,h])=>{
               const active = isActive(h);
               return <Link key={h} href={h} onClick={()=>setOpen(false)} aria-current={active?"page":undefined}
-                className={`px-3.5 py-2.5 rounded-2xl text-sm transition ${active?"pill-active font-semibold":"text-teal-dark hover:bg-white/60"}`}>{l}</Link>;
+                className="px-3.5 py-2.5 rounded-2xl text-sm transition text-teal-dark hover:bg-white/60"
+                style={active?{background:"rgba(16,40,39,0.055)",fontWeight:700}:{}}>{l}</Link>;
             })}
           </nav>
           <a href={wa("Hello, I would like to book a property visit.")}
             target="_blank" rel="noopener noreferrer"
-            className="mt-4 btn-liquid text-center rounded-full px-4 py-2.5 text-sm font-semibold">
-            Book a Visit
-          </a>
-          <div className="mt-auto pt-4 border-t border-teal-dark/10 text-xs text-teal-dark space-y-1.5">
+            className="btn-pill-dark mt-4 justify-center">Book a Visit</a>
+          <div className="mt-auto pt-4 text-xs text-teal-dark space-y-1.5">
             <p className="text-bronze tracking-wide uppercase text-[10px]">{SITE.tagline}</p>
             <a href={`tel:+${SITE.whatsapp}`} className="flex items-center gap-1.5 hover:text-bronze"><Phone size={12}/><span dir="ltr" className="ltr-num">{SITE.phone}</span></a>
             <a href={`tel:+${SITE.whatsapp2}`} className="flex items-center gap-1.5 hover:text-bronze"><Phone size={12}/><span dir="ltr" className="ltr-num">{SITE.phone2}</span></a>
