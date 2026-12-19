@@ -1,5 +1,5 @@
 import Link from "next/link"; import Image from "next/image";
-import FeaturedSection from "@/components/FeaturedSection"; import PopularAreas from "@/components/PopularAreas"; import ServicesSection from "@/components/ServicesSection"; import PriceTrends from "@/components/PriceTrends"; import WhyChooseUs from "@/components/WhyChooseUs"; import FaqSection from "@/components/FaqSection"; import { getProperties } from "@/lib/supabase"; import { SITE, wa } from "@/lib/site";
+import FeaturedSection from "@/components/FeaturedSection"; import PopularAreas from "@/components/PopularAreas"; import ServicesSection from "@/components/ServicesSection"; import PriceTrends from "@/components/PriceTrends"; import WhyChooseUs from "@/components/WhyChooseUs"; import FaqSection from "@/components/FaqSection"; import ContactSection from "@/components/ContactSection"; import { getProperties } from "@/lib/supabase"; import { SITE, wa } from "@/lib/site";
 export const revalidate = 300;
 const PILLS = [["5 Marla","/properties?size=5"],["10 Marla","/properties?size=10"],["1 Kanal","/properties?size=20"],["Houses","/properties?type=House"],["Plots","/properties?type=Plot"],["For Rent","/properties?purpose=rent"]];
 export default async function Home(){
@@ -108,12 +108,6 @@ export default async function Home(){
     <PriceTrends/>
     <WhyChooseUs total={all.length}/>
     <FaqSection/>
-    <section className="px-2.5 sm:px-5 pt-3 sm:pt-4 pb-4"><div className="panel panel-cta mx-auto" style={{maxWidth:"1360px"}}><div className="mx-auto max-w-6xl px-4 py-8">
-      <div className="glass-dark rounded-[2rem] text-ivory p-6 text-center">
-        <h2 className="font-serif text-2xl">Buying or selling a property?</h2>
-        <p className="text-sm text-ivory/85 mt-1">Buy · Sell · Invest · Construction — honest guidance on one call.</p>
-        <a href={wa("Hello, I would like information about a property.")} target="_blank" rel="noopener" className="inline-block mt-4 btn-liquid btn-bronze px-6 py-2.5 rounded-full text-sm font-semibold">WhatsApp <span dir="ltr" className="ltr-num">{SITE.phone}</span></a>
-      </div></div></div>
-    </section>
+    <ContactSection/>
   </div>;
 }

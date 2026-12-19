@@ -39,6 +39,7 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .panel-trust{background:linear-gradient(160deg,#fdf6ea 0%,#f6e8d2 48%,#e9e4cf 100%);border-color:rgba(176,125,60,.22)}
 .panel-faq{background:linear-gradient(160deg,#f4f8f5 0%,#e6f0ea 52%,#dcebe2 100%);border-color:rgba(18,131,107,.20)}
 .panel-cta{background:linear-gradient(165deg,#f4f6ef 0%,#e9efe6 55%,#dde9df 100%)}
+.panel-contact{background:linear-gradient(160deg,#fdf9ef 0%,#f3ecd9 50%,#e7e9d8 100%);border-color:rgba(176,125,60,.24)}
 
 /* ===== Liquid glass UI — frosted, translucent, 3D depth ===== */
 body::before{content:"";position:absolute;inset:0;height:100%;z-index:-1;pointer-events:none;
