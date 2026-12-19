@@ -1,5 +1,5 @@
 import Link from "next/link"; import Image from "next/image";
-import PropertyCard from "@/components/PropertyCard"; import FeaturedSection from "@/components/FeaturedSection"; import PopularAreas from "@/components/PopularAreas"; import { getProperties } from "@/lib/supabase"; import { SITE, wa } from "@/lib/site";
+import PropertyCard from "@/components/PropertyCard"; import FeaturedSection from "@/components/FeaturedSection"; import PopularAreas from "@/components/PopularAreas"; import ServicesSection from "@/components/ServicesSection"; import { getProperties } from "@/lib/supabase"; import { SITE, wa } from "@/lib/site";
 export const revalidate = 300;
 const PILLS = [["5 Marla","/properties?size=5"],["10 Marla","/properties?size=10"],["1 Kanal","/properties?size=20"],["Houses","/properties?type=House"],["Plots","/properties?type=Plot"],["For Rent","/properties?purpose=rent"]];
 export default async function Home(){
@@ -105,6 +105,7 @@ export default async function Home(){
     </section>
     <FeaturedSection featured={featured}/>
     <PopularAreas all={all}/>
+    <ServicesSection/>
     <section className="bg-band-sand" aria-labelledby="latest"><div className="mx-auto max-w-6xl px-4 py-8">
       <h2 id="latest" className="font-serif text-2xl text-teal-dark">Latest Listings</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{latest.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
