@@ -1,5 +1,5 @@
 import Link from "next/link"; import Image from "next/image";
-import PropertyCard from "@/components/PropertyCard"; import FeaturedSection from "@/components/FeaturedSection"; import { getProperties } from "@/lib/supabase"; import { SITE, wa } from "@/lib/site";
+import PropertyCard from "@/components/PropertyCard"; import FeaturedSection from "@/components/FeaturedSection"; import PopularAreas from "@/components/PopularAreas"; import { getProperties } from "@/lib/supabase"; import { SITE, wa } from "@/lib/site";
 export const revalidate = 300;
 const PILLS = [["5 Marla","/properties?size=5"],["10 Marla","/properties?size=10"],["1 Kanal","/properties?size=20"],["Houses","/properties?type=House"],["Plots","/properties?type=Plot"],["For Rent","/properties?purpose=rent"]];
 export default async function Home(){
@@ -104,13 +104,7 @@ export default async function Home(){
       </div>
     </section>
     <FeaturedSection featured={featured}/>
-    <section className="bg-band-teal" aria-labelledby="areas"><div className="mx-auto max-w-6xl px-4 py-8">
-      <h2 id="areas" className="font-serif text-2xl text-teal-dark">Popular Areas</h2>
-      <div className="flex gap-2 mt-3 overflow-x-auto no-scrollbar max-w-full">
-        {["New Metro City","Grand City","Kharian Cantt","Sarai Alamgir","Main GT Road"].map(a=>
-          <Link key={a} href={`/properties?q=${encodeURIComponent(a)}`} className="shrink-0 card-liquid rounded-2xl px-4 py-3 text-sm text-teal-dark">{a}</Link>)}
-      </div>
-    </div></section>
+    <PopularAreas all={all}/>
     <section className="bg-band-sand" aria-labelledby="latest"><div className="mx-auto max-w-6xl px-4 py-8">
       <h2 id="latest" className="font-serif text-2xl text-teal-dark">Latest Listings</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{latest.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
