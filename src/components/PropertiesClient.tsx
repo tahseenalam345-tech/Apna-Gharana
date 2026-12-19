@@ -20,7 +20,7 @@ export default function PropertiesClient({ items }: { items: Property[] }) {
       <select value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort" className="text-xs bg-ivory rounded-full px-2 py-2 outline-none">
         <option value="new">Newest</option><option value="low">Price ↑</option><option value="high">Price ↓</option></select>
     </div>
-    <div className="flex gap-1.5 mt-3 overflow-x-auto no-scrollbar" role="group" aria-label="Filters">
+    <div className="flex gap-1.5 mt-3 overflow-x-auto no-scrollbar max-w-full" role="group" aria-label="Filters">
       {[["all","All"],["sale","Buy"],["rent","Rent"]].map(([v,l])=><button key={v} onClick={()=>setPurpose(v)} className={pill(purpose===v)}>{l}</button>)}
       {types.map(t=><button key={t} onClick={()=>setType(t)} className={pill(type===t)}>{t==="all"?"All Types":t}</button>)}
       {[["all","Any Size"],["5","5 Marla"],["10","10 Marla"],["20","1 Kanal"]].map(([v,l])=><button key={v} onClick={()=>setSize(v)} className={pill(size===v)}>{l}</button>)}
@@ -28,7 +28,7 @@ export default function PropertiesClient({ items }: { items: Property[] }) {
     </div>
     <p className="text-xs text-sage mt-3">{filtered.length} properties</p>
     {filtered.length
-      ? <div className={view==="grid"?"grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-3":"grid gap-4 max-w-xl mt-3"}>{filtered.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
+      ? <div className={view==="grid"?"grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-3":"grid grid-cols-1 gap-4 max-w-xl mt-3"}>{filtered.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
       : <p className="text-sage mt-6">Is filter par koi property nahi mili. Filter change karke dekhen ya WhatsApp par poochhen.</p>}
   </div>;
 }

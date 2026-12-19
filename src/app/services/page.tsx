@@ -9,7 +9,7 @@ const S=[["Buy","Verified houses aur plots, clear title check ke saath — New M
 export default function Services(){ return <div className="dotgrid"><section className="mx-auto max-w-6xl px-4 pt-6">
   <h1 className="font-serif text-3xl text-teal-dark">Our <span className="gold-text">Services</span></h1>
   <p className="text-sm text-sage mt-1">{SITE.tagline} — {SITE.address}</p>
-  <div className="grid gap-4 sm:grid-cols-2 mt-5">{S.map(([t,d])=>
+  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mt-5">{S.map(([t,d])=>
     <article key={t} className="bg-cream rounded-3xl clay border border-[#eee2c8] p-5">
       <h2 className="font-serif text-xl text-teal-dark">{t}</h2><p className="text-sm text-teal-dark/80 mt-1">{d}</p></article>)}</div>
   <a href={wa("Assalam-o-Alaikum, mujhe aapki services ki maloomat chahiye.")} target="_blank" rel="noopener"

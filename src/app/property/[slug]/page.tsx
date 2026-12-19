@@ -23,7 +23,7 @@ export default async function PropertyPage({ params }: { params: Promise<{slug:s
   return <div className="dotgrid"><article className="mx-auto max-w-6xl px-4 pt-5">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
     <Gallery images={p.images} title={p.title} video={p.video_url}/>
-    <div className="grid md:grid-cols-[1fr_320px] gap-5 mt-5">
+    <div className="grid grid-cols-1 md:grid-cols-[1fr_320px] gap-5 mt-5">
       <div className="bg-cream rounded-3xl clay border border-[#eee2c8] p-5">
         <p className="font-serif text-2xl text-bronze">{fmtPKR(p.price)}{p.purpose==="rent"&&<span className="text-sm text-sage"> /month</span>}</p>
         <h1 className="font-serif text-2xl text-teal-dark mt-1">{p.title}</h1>
@@ -51,6 +51,6 @@ export default async function PropertyPage({ params }: { params: Promise<{slug:s
       </aside>
     </div>
     {similar.length>0 && <section className="mt-8" aria-labelledby="similar"><h2 id="similar" className="font-serif text-2xl text-teal-dark">Similar Properties</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{similar.map(s=><PropertyCard key={s.id} p={s}/>)}</div></section>}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{similar.map(s=><PropertyCard key={s.id} p={s}/>)}</div></section>}
   </article></div>;
 }

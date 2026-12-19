@@ -2,7 +2,7 @@ import Link from "next/link"; import { SITE, wa } from "@/lib/site";
 export default function Footer(){
   return <>
   <footer className="mt-10 bg-teal-dark text-ivory">
-    <div className="mx-auto max-w-6xl px-4 py-8 grid gap-6 sm:grid-cols-3 text-sm">
+    <div className="mx-auto max-w-6xl px-4 py-8 grid grid-cols-1 gap-6 sm:grid-cols-3 text-sm">
       <div><p className="font-serif text-xl">Apna Gharana</p><p className="text-sage">{SITE.urdu} · {SITE.tagline}</p><p className="mt-2 text-ivory/80">{SITE.urduLine}</p></div>
       <nav aria-label="Footer" className="flex flex-col gap-1.5">
         {[["Properties","/properties"],["Services","/services"],["About","/about"],["Contact","/contact"],["Admin","/admin"]].map(([l,h])=><Link key={h} href={h} className="hover:text-bronze">{l}</Link>)}

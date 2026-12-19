@@ -8,17 +8,17 @@ export default async function Home(){
   const latest = all.slice(0,6);
   return <div className="dotgrid">
     <section className="mx-auto max-w-6xl px-4 pt-6">
-      <div className="bg-cream rounded-[2rem] clay border border-[#eee2c8] p-5 sm:p-8 grid sm:grid-cols-2 gap-5 items-center">
-        <div>
+      <div className="bg-cream rounded-[2rem] clay border border-[#eee2c8] p-5 sm:p-8 max-w-full grid sm:grid-cols-2 gap-5 items-center">
+        <div className="min-w-0 max-w-full">
           <p className="inline-block text-[11px] tracking-[0.2em] uppercase text-bronze border border-bronze/40 rounded-full px-3 py-1">{SITE.tagline}</p>
-          <h1 className="font-serif text-3xl sm:text-4xl leading-tight text-teal-dark mt-3">Your dream home in <span className="gold-text">Kharian &amp; Sarai Alamgir</span></h1>
+          <h1 className="font-serif text-[26px] sm:text-4xl leading-snug break-words text-teal-dark mt-3">Your dream home in <span className="gold-text">Kharian &amp; Sarai Alamgir</span></h1>
           <p className="text-sm text-teal-dark/75 mt-2">Verified houses, plots &amp; commercial property in New Metro City and Grand City.</p>
-          <p className="text-bronze mt-1" lang="ur" dir="rtl">{SITE.urduLine}</p>
-          <form action="/properties" className="mt-4 flex bg-ivory border border-[#e7dcc4] rounded-full p-1 clay">
+          <p className="text-bronze mt-1 break-words" lang="ur" dir="rtl">{SITE.urduLine}</p>
+          <form action="/properties" className="mt-4 flex max-w-full bg-ivory border border-[#e7dcc4] rounded-full p-1 clay">
             <input name="q" placeholder="Search area, e.g. New Metro City" aria-label="Search properties" className="flex-1 min-w-0 bg-transparent px-3 text-sm outline-none"/>
-            <button className="bg-teal text-white text-sm px-5 py-2 rounded-full">Search</button>
+            <button className="shrink-0 bg-teal text-white text-sm px-5 py-2 rounded-full">Search</button>
           </form>
-          <div className="flex gap-1.5 mt-3 overflow-x-auto no-scrollbar">
+          <div className="flex gap-1.5 mt-3 overflow-x-auto no-scrollbar max-w-full">
             {PILLS.map(([l,h])=><Link key={l} href={h} className="shrink-0 text-xs px-3 py-1.5 rounded-full border border-teal/30 text-teal-dark bg-cream">{l}</Link>)}
           </div>
         </div>
@@ -30,19 +30,19 @@ export default async function Home(){
     <section className="mx-auto max-w-6xl px-4 mt-8" aria-labelledby="featured">
       <div className="flex items-end justify-between"><h2 id="featured" className="font-serif text-2xl text-teal-dark">Featured Properties</h2>
       <Link href="/properties" className="text-sm text-bronze">View all →</Link></div>
-      {featured.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{featured.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
+      {featured.length ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{featured.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
       : <p className="text-sage mt-4">Abhi koi listing available nahi — jald aa rahi hain. WhatsApp par poochhen.</p>}
     </section>
     <section className="mx-auto max-w-6xl px-4 mt-8" aria-labelledby="areas">
       <h2 id="areas" className="font-serif text-2xl text-teal-dark">Popular Areas</h2>
-      <div className="flex gap-2 mt-3 overflow-x-auto no-scrollbar">
+      <div className="flex gap-2 mt-3 overflow-x-auto no-scrollbar max-w-full">
         {["New Metro City","Grand City","Kharian Cantt","Sarai Alamgir","Main GT Road"].map(a=>
           <Link key={a} href={`/properties?q=${encodeURIComponent(a)}`} className="shrink-0 bg-cream clay border border-[#eee2c8] rounded-2xl px-4 py-3 text-sm text-teal-dark">{a}</Link>)}
       </div>
     </section>
     <section className="mx-auto max-w-6xl px-4 mt-8" aria-labelledby="latest">
       <h2 id="latest" className="font-serif text-2xl text-teal-dark">Latest Listings</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{latest.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{latest.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
     </section>
     <section className="mx-auto max-w-6xl px-4 mt-8">
       <div className="bg-teal rounded-[2rem] text-ivory p-6 text-center">

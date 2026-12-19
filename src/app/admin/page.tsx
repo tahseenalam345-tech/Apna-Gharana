@@ -51,7 +51,7 @@ export default function Admin(){
       <button className="bg-teal text-white rounded-full py-2.5 text-sm font-semibold sm:col-span-3">Property Save Karen</button>
     </form>
     <h2 className="font-serif text-xl text-teal-dark mt-6">Saari Properties ({items.length})</h2>
-    <ul className="grid gap-2 mt-3">{items.map(p=><li key={p.id} className="bg-cream rounded-2xl clay border border-[#eee2c8] px-4 py-3 flex flex-wrap items-center gap-2 text-sm">
+    <ul className="grid grid-cols-1 gap-2 mt-3">{items.map(p=><li key={p.id} className="bg-cream rounded-2xl clay border border-[#eee2c8] px-4 py-3 flex flex-wrap items-center gap-2 text-sm">
       <span className="font-semibold text-teal-dark">{p.title}</span><span className="text-bronze">{fmtPKR(p.price)}</span>
       <span className="text-xs bg-ivory border border-[#e7dcc4] rounded-full px-2 py-0.5">{p.status}</span>
       <span className="ml-auto flex gap-1">{["available","sold","draft"].map(s=>
