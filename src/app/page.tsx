@@ -20,7 +20,7 @@ export default async function Home(){
           style={{border:"none",background:"linear-gradient(150deg, rgba(255,253,248,.68) 0%, rgba(250,246,238,.42) 50%, rgba(233,239,230,.28) 100%)",
             boxShadow:"0 24px 60px -12px rgba(13,59,52,.12), inset 0 1px 1px rgba(255,255,255,.95)",
             backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)",
-            paddingTop:"clamp(36px,4vw,46px)",paddingBottom:"clamp(12px,1.6vw,20px)",
+            paddingTop:"clamp(26px,4vw,46px)",paddingBottom:"clamp(8px,1.6vw,20px)",
             paddingLeft:"clamp(1.1rem,4vw,2.5rem)",paddingRight:"clamp(1.1rem,4vw,2.5rem)"}}>
           <div className="pointer-events-none absolute inset-0" aria-hidden="true"
             style={{backgroundImage:"radial-gradient(rgba(127,140,128,.38) 1.1px, transparent 1.1px)",backgroundSize:"22px 22px"}}/>
@@ -36,8 +36,8 @@ export default async function Home(){
               <span className="gold-text">Hi, welcome to Apna Gharana</span>
             </span>
           </div>
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[54%_46%] gap-4 lg:gap-6 items-center">
-            <div className="relative z-20 flex flex-col justify-center lg:max-w-[540px] gap-2.5 sm:gap-3 min-w-0">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[54%_46%] gap-3 lg:gap-6 items-center">
+            <div className="relative z-20 flex flex-col justify-center lg:max-w-[540px] gap-2 sm:gap-3 min-w-0">
               <h1 className="hero-headline flex flex-col items-start cursor-default">
                 <span className="block select-none hero-rise"><span className="headline-shine-word headline-shine-dark headline-word-1">Find your</span></span>
                 <span className="block select-none hero-rise whitespace-nowrap" style={{animationDelay:".08s",lineHeight:1.02}}><span className="headline-shine-word headline-shine-accent headline-word-2" style={{fontSize:"1.22em",letterSpacing:"0.01em"}}>DREAM</span>{" "}<span className="headline-shine-word headline-shine-dark headline-word-3">home.</span></span>
@@ -64,14 +64,14 @@ export default async function Home(){
               <p className="hero-rise" style={{fontSize:"clamp(13px,1.2vw,15px)",lineHeight:1.45,color:"rgba(18,33,29,.68)",maxWidth:"430px",animationDelay:".18s"}}>
                 Verified houses, plots &amp; commercial property in New Metro City, Grand City, Kharian and Sarai Alamgir.
               </p>
-              <p className="text-bronze -mt-1 text-sm break-words" lang="ur" dir="rtl" style={{maxWidth:"430px"}}>{SITE.urduLine}</p>
+              <p className="text-bronze -mt-1 text-xs sm:text-sm break-words" lang="ur" dir="rtl" style={{maxWidth:"430px"}}>{SITE.urduLine}</p>
               <div className="flex flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 pt-0.5 w-full hero-rise" style={{animationDelay:".24s"}}>
                 <a href={wa("Hello, I would like to book a property visit.")} target="_blank" rel="noopener"
-                  className="btn-pill-dark flex-1 sm:flex-initial text-xs sm:text-sm shrink-0">
-                  <span className="truncate">Book a Visit</span><span className="btn-arrow" aria-hidden="true">→</span>
+                  className="btn-pill-dark flex-1 min-w-0 sm:flex-initial">
+                  <span className="whitespace-nowrap">Book a Visit</span><span className="btn-arrow" aria-hidden="true">→</span>
                 </a>
-                <Link href="/properties" className="btn-pill-white flex-1 sm:flex-initial text-xs sm:text-sm shrink-0">
-                  <span className="truncate">View Properties</span><span className="btn-arrow" aria-hidden="true">→</span>
+                <Link href="/properties" className="btn-pill-white flex-1 min-w-0 sm:flex-initial">
+                  <span className="whitespace-nowrap">View Properties</span><span className="btn-arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
               <form action="/properties" className="flex max-w-full input-glass rounded-full p-0.5 hero-rise" style={{animationDelay:".3s"}}>
@@ -84,7 +84,7 @@ export default async function Home(){
             </div>
             {/* Right visual — tilted glass stack */}
             <div className="relative flex items-center justify-center lg:justify-end w-full min-w-0 z-20 px-2 sm:px-6 lg:px-0">
-              <div className="relative w-full max-w-[340px] sm:max-w-[420px]">
+              <div className="relative w-full max-w-[262px] sm:max-w-[420px]">
                 <div className="absolute inset-0 rounded-[1.8rem] glass" aria-hidden="true" style={{transform:"rotate(4deg) translate(10px,8px)"}}/>
                 <div className="relative rounded-[1.8rem] p-2 glass" style={{transform:"rotate(-2deg)"}}>
                   <div className="relative aspect-[16/9] lg:aspect-[4/3] rounded-[1.4rem] overflow-hidden">
@@ -98,7 +98,7 @@ export default async function Home(){
           </div>
           {/* Giant outline watermark */}
           <div className="pointer-events-none relative z-0 -mt-1 sm:-mt-4 -mb-[0.42em] select-none text-right" aria-hidden="true">
-            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(2.3rem,7vw,5.2rem)"}}>Apna Gharana</span>
+            <span className="hero-watermark block whitespace-nowrap" style={{fontSize:"clamp(1.65rem,7vw,5.2rem)"}}>Apna Gharana</span>
           </div>
         </div>
       </div>
