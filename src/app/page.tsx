@@ -1,5 +1,5 @@
 import Link from "next/link"; import Image from "next/image";
-import PropertyCard from "@/components/PropertyCard"; import { getProperties } from "@/lib/supabase"; import { SITE, wa } from "@/lib/site";
+import PropertyCard from "@/components/PropertyCard"; import FeaturedSection from "@/components/FeaturedSection"; import { getProperties } from "@/lib/supabase"; import { SITE, wa } from "@/lib/site";
 export const revalidate = 300;
 const PILLS = [["5 Marla","/properties?size=5"],["10 Marla","/properties?size=10"],["1 Kanal","/properties?size=20"],["Houses","/properties?type=House"],["Plots","/properties?type=Plot"],["For Rent","/properties?purpose=rent"]];
 export default async function Home(){
@@ -103,12 +103,7 @@ export default async function Home(){
         </div>
       </div>
     </section>
-    <section className="bg-band-ivory" aria-labelledby="featured"><div className="mx-auto max-w-6xl px-4 pt-5 pb-8">
-      <div className="flex items-end justify-between"><h2 id="featured" className="font-serif text-2xl text-teal-dark">Featured Properties</h2>
-      <Link href="/properties" className="pill-glass text-xs font-semibold px-3.5 py-1.5 rounded-full">View all →</Link></div>
-      {featured.length ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{featured.map(p=><PropertyCard key={p.id} p={p}/>)}</div>
-      : <p className="text-sage mt-4">No listings are available yet — new properties are coming soon. Ask us on WhatsApp.</p>}
-    </div></section>
+    <FeaturedSection featured={featured}/>
     <section className="bg-band-teal" aria-labelledby="areas"><div className="mx-auto max-w-6xl px-4 py-8">
       <h2 id="areas" className="font-serif text-2xl text-teal-dark">Popular Areas</h2>
       <div className="flex gap-2 mt-3 overflow-x-auto no-scrollbar max-w-full">
