@@ -37,7 +37,7 @@ function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
 }
 
 const SOCIAL_BTN =
-  "flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.05] text-white/80 border border-white/10 transition-colors";
+  "flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.05] text-white/80 border border-white/10 transition-colors";
 
 export default function Footer() {
   return (
@@ -50,21 +50,21 @@ export default function Footer() {
           aria-hidden="true"
         />
         <div className="pointer-events-none absolute inset-0 opacity-[0.35]" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)", backgroundSize: "26px 26px" }} aria-hidden="true" />
-        <div className="relative mx-auto max-w-3xl px-4 py-10 sm:py-14">
+        <div className="relative mx-auto max-w-3xl px-4 py-7 sm:py-10">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold tracking-[0.22em] text-sage">
             <span className="h-2 w-2 rounded-full bg-bronze shadow-[0_0_10px_rgba(201,154,75,0.9)]" aria-hidden="true" />
             START A CONVERSATION
           </p>
-          <h2 className="mt-5 text-[32px] font-extrabold leading-[1.12] tracking-tight sm:text-5xl">
+          <h2 className="mt-3.5 text-[26px] font-extrabold leading-[1.12] tracking-tight sm:text-4xl">
             Buying or selling?{" "}
             <span className="bg-gradient-to-r from-[#c99a4b] via-[#e3c07f] to-[#2fa38a] bg-clip-text text-transparent">
               Let&rsquo;s make it happen.
             </span>
           </h2>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/contact"
-              className="btn-liquid inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-bold shadow-[0_14px_34px_-10px_rgba(176,125,60,0.75)]"
+              className="btn-liquid inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-bold shadow-[0_14px_34px_-10px_rgba(176,125,60,0.75)]"
               style={{ background: "linear-gradient(135deg,#c99a4b 0%,#b07d3c 55%,#8a5f24 100%)" }}
             >
               Contact Form <span aria-hidden="true">→</span>
@@ -82,17 +82,17 @@ export default function Footer() {
       </section>
 
       {/* ── Dark footer (KoDrift style, centered) ── */}
-      <footer className="relative overflow-hidden border-t border-[rgba(47,163,138,0.22)] text-[#dfe9e4]" style={{ background: "#03120e" }}>
+      <footer className="relative overflow-hidden border-t border-[rgba(47,163,138,0.22)] text-[#dfe9e4]" style={{ background: "#03120e", boxShadow: "0 100vh 0 100vh #03120e" }}>
         <div
           className="pointer-events-none absolute -top-16 left-1/2 h-[100px] w-[600px] max-w-none -translate-x-1/2 rounded-full"
           style={{ background: "radial-gradient(ellipse at center, rgba(47,163,138,0.20) 0%, transparent 75%)", filter: "blur(60px)" }}
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-6xl px-4 py-8 sm:py-10">
-          <div className="flex flex-col items-center gap-4 pb-6">
-            <Link href="/" className="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-white select-none" aria-label="Apna Gharana homepage">
-              <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[rgba(201,154,75,0.45)]">
-                <Image src={SITE.logo} alt="Apna Gharana Real Estate & Builders logo" width={40} height={40} className="h-full w-full object-cover" />
+        <div className="relative mx-auto max-w-6xl px-4 py-6 sm:py-8">
+          <div className="flex flex-col items-center gap-3 pb-4">
+            <Link href="/" className="inline-flex items-center gap-2 text-lg font-extrabold tracking-tight text-white select-none" aria-label="Apna Gharana homepage">
+              <span className="relative block h-[34px] w-[34px] shrink-0 overflow-hidden rounded-full border border-[rgba(201,154,75,0.45)]">
+                <Image src={SITE.logo} alt="Apna Gharana Real Estate & Builders logo" width={34} height={34} className="h-full w-full object-cover" />
               </span>
               <span>
                 Apna <span className="bg-gradient-to-r from-[#c99a4b] to-[#e3c07f] bg-clip-text text-transparent">Gharana</span>
@@ -121,7 +121,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-2 border-t border-white/[0.08] pt-4 text-[11.5px] text-white/50 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-1.5 border-t border-white/[0.08] pt-3 text-[11.5px] text-white/50 sm:flex-row">
             <p className="text-center sm:text-left">
               © {new Date().getFullYear()} <span className="font-bold text-white/80">Apna Gharana</span> Real Estate &amp; Builders · Kharian, Punjab
             </p>
