@@ -9,8 +9,8 @@ const TINTS = [
   "linear-gradient(150deg,rgba(255,253,248,.88),rgba(220,233,224,.5))",
 ];
 export default function PopularAreas({ all }: { all: Property[] }) {
-  return <section aria-labelledby="areas" className="relative overflow-hidden"
-    style={{ background: "linear-gradient(180deg,#f4f1e8 0%,#eef2ea 55%,#e9efe6 100%)" }}>
+  return <section aria-labelledby="areas" className="px-2.5 sm:px-5 pt-3 sm:pt-4">
+    <div className="panel panel-areas mx-auto" style={{maxWidth:"1360px"}}>
     <div className="pointer-events-none absolute inset-0" aria-hidden="true"
       style={{ backgroundImage: "radial-gradient(rgba(127,140,128,.16) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
     <div className="relative mx-auto max-w-6xl px-4 pt-5 pb-7 sm:pt-7">
@@ -43,6 +43,7 @@ export default function PopularAreas({ all }: { all: Property[] }) {
           </Link>;
         })}
       </div>
+    </div>
     </div>
   </section>;
 }

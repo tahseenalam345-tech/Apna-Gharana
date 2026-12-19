@@ -11,8 +11,8 @@ const S = [
 
 export default function ServicesSection() {
   return (
-    <section aria-labelledby="services" className="px-3 sm:px-4 pb-3">
-      <div className="mx-auto max-w-6xl rounded-[1.8rem] px-4 py-6 sm:px-7 sm:py-8" style={{ background: "linear-gradient(160deg,#faf6ee,#f1f3ea 55%,#e9efe6)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.8)" }}>
+    <section aria-labelledby="services" className="px-2.5 sm:px-5 pt-3 sm:pt-4">
+      <div className="panel panel-services mx-auto px-4 py-6 sm:px-7 sm:py-8" style={{maxWidth:"1360px"}}><div className="mx-auto max-w-6xl">
         <div className="flex items-start justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-teal shadow-sm"><span className="h-1.5 w-1.5 rounded-full bg-teal" />OUR SERVICES</span>
           <Link href="/services" className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-semibold text-teal shadow-sm">All services →</Link>
@@ -55,7 +55,7 @@ export default function ServicesSection() {
             })}
           </div>
         </div>
-      </div>
+      </div></div>
     </section>
   );
 }

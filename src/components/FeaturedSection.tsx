@@ -23,8 +23,8 @@ export default function FeaturedSection({ featured }: { featured: Property[] }) 
     : "grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 mt-3";
   const shown = view === "2x2" ? featured.slice(0, 4) : featured;
   return (
-    <section aria-labelledby="featured" className="relative overflow-hidden overflow-x-clip"
-      style={{ background: "linear-gradient(180deg,#fbfaf6 0%,#f3f6f1 45%,#e9f1ec 100%)" }}>
+    <section aria-labelledby="featured" className="px-2.5 sm:px-5 pt-3 sm:pt-4">
+    <div className="panel panel-featured mx-auto" style={{maxWidth:"1360px"}}>
       <div className="pointer-events-none absolute inset-0" aria-hidden="true"
         style={{ backgroundImage: "radial-gradient(rgba(127,140,128,.10) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
       <div className="pointer-events-none absolute -top-24 right-0 rounded-full" aria-hidden="true"
@@ -71,6 +71,7 @@ export default function FeaturedSection({ featured }: { featured: Property[] }) 
           </div>
         )}
       </div>
+    </div>
     </section>
   );
 }
