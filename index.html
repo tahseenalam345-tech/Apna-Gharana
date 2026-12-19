@@ -7,14 +7,14 @@
 <div id="site-header"></div>
 
 <div class="hero">
-  <img class="bg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=70" alt="">
   <div class="wrap inner">
+    <img class="bg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=70" alt="Apna Gharana — dream home">
     <div class="eyebrow" style="color:#c9a86a">Trust | Quality | Deal</div>
     <h1>Your dream home in <span>Kharian &amp; Sarai Alamgir</span></h1>
-    <p class="sub">Houses, plots &amp; commercial property in New Metro City and Grand City — verified listings, honest guidance, one call away.</p>
+    <p class="sub">Verified houses, plots &amp; commercial — New Metro City, Grand City.</p>
     <p class="urdu-line" lang="ur" dir="rtl">آپ کے خوابوں کا گھر، ہمارا وعدہ</p>
     <form class="searchbar" action="properties.html" method="get">
-      <input type="search" name="q" placeholder="Search area, e.g. New Metro City, 5 Marla…" aria-label="Search properties">
+      <input type="search" name="q" placeholder="Search area or 5 Marla…" aria-label="Search properties">
       <select name="purpose" aria-label="Purpose"><option value="">Buy &amp; Rent</option><option value="sale">Buy</option><option value="rent">Rent</option></select>
       <select name="type" aria-label="Type"><option value="">All Types</option><option>House</option><option>Plot</option><option>Flat</option><option>Portion</option><option>Commercial</option><option>Farmhouse</option></select>
       <button class="btn" type="submit">Search</button>
@@ -38,10 +38,10 @@
   <div class="sec-head"><div><div class="eyebrow">What we do</div><h2>Our Services</h2></div>
   <a class="btn ghost small" href="services.html">All Services →</a></div>
   <div class="services">
-    <div class="svc"><div class="ico">🏠</div><h3>Buy</h3><p>Verified houses, plots and commercial property matched to your budget and family needs.</p></div>
-    <div class="svc"><div class="ico">🤝</div><h3>Sell</h3><p>Fair market valuation and serious buyers for your property — handled end to end.</p></div>
-    <div class="svc"><div class="ico">📈</div><h3>Invest</h3><p>Plot files, installment plans and growth areas explained clearly, with real numbers.</p></div>
-    <div class="svc"><div class="ico">🏗️</div><h3>Construction</h3><p>Grey structure to turnkey finishing with quality material and transparent estimates.</p></div>
+    <div class="svc"><div class="ico">🏠</div><h3>Buy</h3><p>Verified property, matched to your budget.</p></div>
+    <div class="svc"><div class="ico">🤝</div><h3>Sell</h3><p>Fair price, serious buyers, end to end.</p></div>
+    <div class="svc"><div class="ico">📈</div><h3>Invest</h3><p>Plot files &amp; installments, real numbers.</p></div>
+    <div class="svc"><div class="ico">🏗️</div><h3>Construction</h3><p>Grey structure to turnkey, clear estimate.</p></div>
   </div>
 </div></section>
 
@@ -50,11 +50,11 @@
     <div><b id="stat-listings">—</b><span>Active Listings</span></div>
     <div><b>2</b><span>Cities Served</span></div>
     <div><b>4</b><span>Core Services</span></div>
-    <div><b>1</b><span>Call Away: 0323-1541588</span></div>
+    <div><b>1</b><span>Call Away</span></div>
   </div>
   <div class="cta">
     <h2>Selling or renting your property?</h2>
-    <p>Send us photos and details on WhatsApp — we will list it and bring you serious buyers.</p>
+    <p>Photos WhatsApp karo — hum list karke serious buyers layenge.</p>
     <a class="btn bronze" target="_blank" rel="noopener" href="https://wa.me/923231541588?text=Assalam%20o%20Alaikum%2C%20mujhe%20apni%20property%20list%20karwani%20hai.">List on WhatsApp</a>
   </div>
 </div></section>
@@ -70,7 +70,7 @@ const AREAS = [
  ["Main GT Road","Sarai Alamgir","photo-1580587771525-78b9dba3b914"]];
 document.getElementById("quick-pills").innerHTML =
   ["5 Marla","10 Marla","1 Kanal","House for Sale","Plot","For Rent"].map(t =>
-   `<a class="pill" style="background:rgba(255,253,248,.14);color:#fff;border-color:rgba(255,255,255,.35)" href="properties.html?q=${encodeURIComponent(t)}">${t}</a>`).join("");
+   `<a class="pill" href="properties.html?q=${encodeURIComponent(t)}">${t}</a>`).join("");
 loadProperties().then(list => {
   const feat = list.filter(p => p.featured).concat(list.filter(p => !p.featured)).slice(0, 6);
   document.getElementById("featured").innerHTML = feat.map(cardHTML).join("");

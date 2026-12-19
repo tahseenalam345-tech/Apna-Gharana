@@ -107,7 +107,7 @@ async function doLogin(e) {
 function doLogout() { token = ""; sessionStorage.removeItem("ag_admin_token"); showUI(); }
 
 async function refresh() {
-  LIST = await loadProperties();
+  LIST = await loadProperties({ all: true, token });
   $("admin-count").textContent = LIST.length + " properties";
   $("admin-list").innerHTML = LIST.map(p => `
     <div class="admin-row">
@@ -181,7 +181,7 @@ async function saveProperty(e) {
   const title = $("p-title").value.trim();
   const p = {
     id: $("p-id").value || "ag-" + Date.now().toString(36),
-    slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + ($("p-id").value || Date.now().toString(36)).replace(/^ag-/, ""),
     title, purpose: $("p-purpose").value, type: $("p-type").value, city: $("p-city").value,
     area: $("p-area").value.trim(), address: $("p-address").value.trim(),
     price: +$("p-price").value, area_marla: +$("p-marla").value,
