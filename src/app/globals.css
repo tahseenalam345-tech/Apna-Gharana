@@ -84,6 +84,24 @@ body::before{content:"";position:absolute;inset:0;height:100%;z-index:-1;pointer
 .btn-whatsapp{background:linear-gradient(160deg,#3ee07a,#25d366 55%,#1aa851);
   box-shadow:0 12px 24px -10px rgba(26,168,81,.65),0 3px 8px -3px rgba(26,168,81,.5),
    inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 6px rgba(0,0,0,.22);}
+/* Floating WhatsApp button: theme teal→bronze gradient, not basic WhatsApp green */
+.btn-float-wa{position:fixed;color:#fff;
+  background:linear-gradient(145deg,#1d7a6a 0%,#14524a 45%,#0d3b34 72%,#8a5f24 130%);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 16px 32px -12px rgba(13,59,52,.75),0 6px 14px -6px rgba(138,95,36,.55),
+   inset 0 1px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.3);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s;}
+.btn-float-wa:hover{transform:translateY(-3px) scale(1.05);
+  box-shadow:0 22px 38px -12px rgba(13,59,52,.8),0 8px 16px -6px rgba(138,95,36,.6),
+   inset 0 1px 0 rgba(255,255,255,.6),inset 0 -4px 8px rgba(0,0,0,.3);}
+.btn-float-wa:active{transform:scale(.94);}
+.btn-float-wa::before{content:"";position:absolute;inset:-5px;border-radius:9999px;
+  border:2px solid rgba(176,125,60,.55);opacity:0;pointer-events:none;
+  animation:float-wa-pulse 2.6s ease-out infinite;}
+@keyframes float-wa-pulse{0%{transform:scale(.92);opacity:.75}70%{transform:scale(1.18);opacity:0}100%{transform:scale(1.18);opacity:0}}
+.float-wa-dot{position:absolute;top:1px;right:1px;width:13px;height:13px;border-radius:9999px;
+  background:radial-gradient(circle at 35% 30%,#f3d29a,#c99a4b 60%,#8a5f24);
+  border:2px solid #fdfaf3;box-shadow:0 2px 6px rgba(138,95,36,.6);}
 .btn-glass{color:#0d3b34;background:linear-gradient(135deg,rgba(255,253,248,.85),rgba(255,255,255,.5));
   
   border:1px solid rgba(255,255,255,.8);

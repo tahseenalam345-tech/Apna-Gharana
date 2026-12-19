@@ -143,9 +143,10 @@ export default function Footer() {
         target="_blank"
         rel="noopener"
         aria-label="Chat on WhatsApp"
-        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full btn-liquid btn-whatsapp"
+        className="bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full btn-float-wa"
       >
-        <WhatsAppIcon className="h-7 w-7" />
+        <WhatsAppIcon className="h-7 w-7 text-white" />
+        <span className="float-wa-dot" aria-hidden="true" />
       </a>
     </>
   );
